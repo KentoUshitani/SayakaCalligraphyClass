@@ -41,6 +41,26 @@ export const translations = {
       zh: '🌸 春季入学优惠进行中 🌸',
       ko: '🌸 봄 입학 캠페인 진행 중 🌸',
     },
+    campaignTitles: {
+      winter: {
+        ja: '❄️ 新春・冬の入会キャンペーン実施中 ❄️',
+        en: '❄️ New Year & Winter Enrollment Campaign ❄️',
+        zh: '❄️ 新春·冬季入学优惠进行中 ❄️',
+        ko: '❄️ 신춘·겨울 입학 캠페인 진행 중 ❄️',
+      },
+      spring: {
+        ja: '🌸 春の入会キャンペーン実施中 🌸',
+        en: '🌸 Spring Enrollment Campaign 🌸',
+        zh: '🌸 春季入学优惠进行中 🌸',
+        ko: '🌸 봄 입학 캠페인 진행 중 🌸',
+      },
+      summer: {
+        ja: '🌻 夏の入会キャンペーン実施中 🌻',
+        en: '🌻 Summer Enrollment Campaign 🌻',
+        zh: '🌻 夏季入学优惠进行中 🌻',
+        ko: '🌻 여름 입학 캠페인 진행 중 🌻',
+      },
+    },
     campaignDesc: {
       ja: '今ご入会いただくと\n「習字道具一式（最大8,000円相当）」プレゼント！\n手ぶらでスタートできるチャンスです。',
       en: 'Enroll now and receive\na full calligraphy tool set (worth up to ¥8,000)!\nStart empty-handed.',

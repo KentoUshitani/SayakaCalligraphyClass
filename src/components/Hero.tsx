@@ -1,8 +1,17 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { translations, t, TB, type Lang } from '../i18n/utils';
+import { getCampaignSeason, type CampaignSeason } from '../utils/campaign';
 
 export default function Hero({ lang = 'ja' as Lang }) {
     const s = translations.hero;
+    const [season, setSeason] = useState<CampaignSeason | null>(null);
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setSeason(getCampaignSeason());
+        setIsMounted(true);
+    }, []);
 
     return (
         <section className="relative min-h-screen pt-24 pb-16 px-4 sm:px-6 flex items-center justify-center overflow-hidden">
@@ -43,38 +52,40 @@ export default function Hero({ lang = 'ja' as Lang }) {
                         </p>
                     </div>
 
-                    {/* Campaign Banner */}
-                    <motion.div
-                        className="mt-6 sm:mt-8"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.4 }}
-                    >
-                        <div className="bg-white/80 backdrop-blur-sm border-2 border-kaede/30 rounded-xl px-5 sm:px-8 py-5 sm:py-6 text-center space-y-2.5">
-                            <p className="text-sm sm:text-base text-sumi/60 font-medium">
-                                {t(s.campaignLabel, lang)}
-                            </p>
-                            <p className="text-xl sm:text-2xl font-bold text-kaede">
-                                {t(s.campaignTitle, lang)}
-                            </p>
-                            <p className="text-base sm:text-lg text-sumi/80 font-medium leading-relaxed">
-                                <TB text={s.campaignDesc} lang={lang} />
-                            </p>
-                            <div className="pt-1 space-y-1.5">
-                                <p className="text-xs text-sumi/50 leading-relaxed">
-                                    <TB text={s.campaignNote} lang={lang} />
+                    {/* Campaign Banner (1月〜9月のみ自動表示、10月〜12月は自動非表示) */}
+                    {isMounted && season && (
+                        <motion.div
+                            className="mt-6 sm:mt-8"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.2 }}
+                        >
+                            <div className="bg-white/80 backdrop-blur-sm border-2 border-kaede/30 rounded-xl px-5 sm:px-8 py-5 sm:py-6 text-center space-y-2.5">
+                                <p className="text-sm sm:text-base text-sumi/60 font-medium">
+                                    {t(s.campaignLabel, lang)}
                                 </p>
-                                <a
-                                    href="https://www.nihon-shuji.or.jp/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-block text-sm sm:text-base text-kaede hover:text-kaede/80 font-medium underline underline-offset-2 transition-colors duration-300"
-                                >
-                                    {t(s.campaignLink, lang)}
-                                </a>
+                                <p className="text-xl sm:text-2xl font-bold text-kaede">
+                                    {t(s.campaignTitles[season], lang)}
+                                </p>
+                                <p className="text-base sm:text-lg text-sumi/80 font-medium leading-relaxed">
+                                    <TB text={s.campaignDesc} lang={lang} />
+                                </p>
+                                <div className="pt-1 space-y-1.5">
+                                    <p className="text-xs text-sumi/50 leading-relaxed">
+                                        <TB text={s.campaignNote} lang={lang} />
+                                    </p>
+                                    <a
+                                        href="https://www.nihon-shuji.or.jp/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-block text-sm sm:text-base text-kaede hover:text-kaede/80 font-medium underline underline-offset-2 transition-colors duration-300"
+                                    >
+                                        {t(s.campaignLink, lang)}
+                                    </a>
+                                </div>
                             </div>
-                        </div>
-                    </motion.div>
+                        </motion.div>
+                    )}
 
                     {/* LINE CTA */}
                     <motion.div
