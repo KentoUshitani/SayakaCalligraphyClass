@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>命名書｜赤ちゃんの名前を筆で。5,500円〜 送料込み — 清楓習字教室</title>
+<link rel="canonical" href="https://sayaka-calligraphy-class.com/meimei.html">
+<meta name="claude:search" content="命名書の注文ページ。飾り方を選んで名前や生年月日を入れると、見本がその場で変わり、LINEで送る注文文ができる。価格・納期・よくある質問ものっている。和紙色と墨・朱の和風デザイン。出産祝い、赤ちゃんの名前の書。">
+<meta name="description" content="授かった大切なお名前を、健やかな成長への願いとともに、一枚ずつ筆でしたためます。紙のみ 5,500円・額込み 6,500円・キャンバス 10,000円・アクリル 15,000円。税込・送料込み。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sayaka-calligraphy-class.com/meimei.html">
+<meta property="og:title" content="命名書｜赤ちゃんの名前を筆で">
+<meta property="og:description" content="考えて、迷って、決めた名前を一枚ずつ筆で。5,500円から、税込・送料込み。">
+<meta property="og:image" content="https://sayaka-calligraphy-class.com/assets/img/name-canvas.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .mm-head { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+  .mm-head figure { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .mm-head figure img { width: 100%; }
+  .mm-voice { margin: 26px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--shu); font-family: var(--serif); font-size: 23px; line-height: 1.8; }
+  .mm-voice cite { display: block; font-family: var(--sans); font-size: 16px; font-style: normal; color: var(--sumi-soft); }
+  #make { scroll-margin-top: 80px; }
+  .mm-head h1 { font-size: clamp(36px, 6vw, 60px); letter-spacing: .2em; margin: 6px 0 18px; }
+  .mm-head .from { font-family: var(--serif); font-size: 34px; margin-top: 22px; }
+  .mm-head .from small { font-family: var(--sans); font-size: 17px; margin-left: 4px; }
+  .mm-head .from span { display: block; font-family: var(--sans); font-size: 16px; color: var(--sumi-soft); }
+  @media (max-width: 800px) { .mm-head { grid-template-columns: 1fr; gap: 28px; } }
+
+  .order-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  @media (max-width: 960px) { .order-layout { grid-template-columns: 1fr; } }
+  .step { scroll-margin-top: 90px; margin: 0 0 52px; padding: 0; border: 0; min-width: 0; }
+  .step legend { display: flex; align-items: center; gap: 14px; padding: 0; margin-bottom: 22px; font-family: var(--serif); font-weight: 700; font-size: 24px; letter-spacing: .06em; }
+  .step .no { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sumi); color: var(--washi); font-family: var(--sans); font-size: 17px; }
+
+  .style-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1100px) { .style-opts { grid-template-columns: 1fr 1fr; gap: 16px 12px; } }
+  .style-opt { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px 20px 20px; background: #fff; border: 1px solid var(--kinari); border-radius: var(--radius); cursor: pointer; transition: border-color .3s, box-shadow .3s; }
+  .style-opt:hover { border-color: var(--usuzumi); }
+  .style-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .style-opt:has(input:checked) { border-color: var(--shu); box-shadow: inset 0 0 0 1px var(--shu), var(--shadow); }
+  .style-opt:has(input:focus-visible) { outline: 2px solid var(--shu); outline-offset: 3px; }
+  .style-opt .badge { position: absolute; top: -11px; left: 18px; padding: 1px 10px; background: var(--shu); color: #fff; font-size: 15px; letter-spacing: .1em; border-radius: 3px; }
+  .style-opt .nm { font-family: var(--serif); font-weight: 700; font-size: 22px; letter-spacing: .06em; }
+  .style-opt .ds { font-size: 16px; color: var(--sumi-soft); line-height: 1.7; flex: 1; }
+  .style-opt .pr { margin-top: 8px; font-family: var(--serif); font-weight: 700; font-size: 24px; }
+  .style-opt .pr small { font-family: var(--sans); font-size: 16px; margin-left: 2px; }
+  .style-opt .mark { position: absolute; top: 14px; right: 14px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--kinari); }
+  .style-opt:has(input:checked) .mark { border: 6px solid var(--shu); }
+  @media (max-width: 640px) { .style-opts { grid-template-columns: 1fr; } .style-opt { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 22px 48px 18px 20px; } .style-opt .ds { flex-basis: 100%; order: 3; } .style-opt .pr { margin: 0 0 0 auto; } }
+
+  /* 書き込める表：左に項目、右に入力欄 */
+  .fields-lead { margin: 0 0 14px; font-size: 17px; }
+  .fields-lead b { color: var(--shu-deep); }
+  .fields { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 26px; }
+  .field { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; cursor: text; }
+  .field + .field { border-top: 1px dashed var(--kinari); }
+  .field .lb { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .req, .opt { font-size: 14px; padding: 1px 8px; border-radius: 3px; letter-spacing: .08em; }
+  .req { background: var(--shu); color: #fff; }
+  .opt { box-shadow: inset 0 0 0 1px var(--kinari); color: var(--usuzumi); }
+  .field input, .field textarea { width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; font-size: 18px; color: var(--sumi); background: #fff; border: 1px solid var(--kinari); border-radius: 10px; }
+  .field input:required, .field textarea:required { border: 2px solid var(--shu); background: #fdf1ee; }
+  .field.ok input:required, .field.ok textarea:required { border: 1px solid #057a37; background: #fff; }
+  .field .lb .req { white-space: nowrap; }
+  .field.ok .req { background: #057a37; }
+  .field .check { min-height: 0; align-items: center; } .field .check input { width: 24px; min-height: 24px; height: 24px; margin: 0; padding: 0; }
+  .field .hint { display: block; margin-top: 4px; } .field .hint:empty { display: none; } .field .hint.bad { color: var(--shu-deep); font-weight: 700; font-size: 17px; }
+  .field input[type=date] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; text-align: left; }
+  /* まだのところ：押すと、そこへ移る */
+  .field .zip-tip { font-size: 17px; color: var(--sumi); } .field.ok .zip-tip, .hint.bad:not(:empty) + .zip-tip { display: none; }
+  .addr-note { margin: 14px 0 0; }
+  .left { margin: 0 0 16px; padding: 16px 20px; border: 2px solid var(--shu); border-radius: var(--radius); background: #fdf1ee; }
+  .left p { margin: 0 0 10px; font-weight: 700; font-size: 18px; } .left div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .left button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--shu); border-radius: 999px; background: #fff; color: var(--shu-deep); font: inherit; font-size: 17px; font-weight: 700; letter-spacing: .02em; cursor: pointer; }
+  .left.done { border-color: #057a37; background: #f0faf3; } .left.done p { margin: 0; color: #057a37; } .left.done div { display: none; }
+  .field textarea { min-height: 80px; resize: vertical; line-height: 1.8; }
+  .field input:focus, .field textarea:focus { border-color: var(--sumi); outline: none; box-shadow: 0 0 0 3px rgba(192, 67, 61, .2); }
+  .field .unit { position: relative; }
+  .field .unit input { padding-right: 46px; }
+  .field .unit span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--usuzumi); font-size: 17px; }
+  .field .hint { font-size: 15px; color: var(--usuzumi); }
+  .check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; cursor: pointer; font-size: 17px; }
+  .check input { width: 22px; height: 22px; accent-color: var(--shu); flex: none; margin-top: 3px; }
+  .check small { color: var(--usuzumi); }
+  @media (max-width: 640px) { .fields { padding: 6px 16px; } .field { grid-template-columns: 5.6em minmax(0, 1fr); gap: 10px; } .field .lb { flex-direction: column; align-items: flex-start; gap: 3px; letter-spacing: 0; } .field input, .field textarea { padding: 12px 10px; letter-spacing: 0; } .total-box { padding: 22px 20px; } .total-box .btn { width: 100%; padding: 0 12px; } .total-box > div { width: 100%; } .total-box p { margin: 0; } }
+
+  .confirm { background: #fff; border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); }
+  .confirm .warn { background: var(--shu-tint); border-radius: 10px; padding: 14px 18px; font-size: 17px; line-height: 1.9; margin-bottom: 14px; }
+  .confirm .warn strong { color: var(--shu-deep); }
+
+  .total-box { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 26px 30px; border: 2px solid var(--sumi); border-radius: var(--radius); background: #fff; }
+  .total-box .lbl { font-size: 17px; color: var(--sumi-soft); }
+  .total-box .sum { font-family: var(--serif); font-weight: 700; font-size: 40px; line-height: 1.3; }
+  .total-box .sum small { font-family: var(--sans); font-size: 18px; margin-left: 2px; }
+  .total-box .btn { min-height: 60px; padding: 0 40px; font-size: 18px; }
+  .total-box .btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  #line-order { margin: 24px 0 0; max-width: none; border: 2px solid #06c755; scroll-margin-top: 110px; }
+  #line-order .bubble { white-space: pre-line; overflow-wrap: anywhere; }
+  .form-msg { margin-top: 14px; font-size: 17px; color: var(--shu-deep); min-height: 1.5em; }
+
+  /* 命名書のイメージ */
+  .preview { position: sticky; top: 96px; }
+  .preview h3 { font-size: 15px; letter-spacing: .1em; margin-bottom: 12px; text-align: center; }
+  .paper { aspect-ratio: 2 / 3; background: #fffdf8; border: 1px solid var(--kinari); box-shadow: var(--shadow); border-radius: 4px; padding: 28px 22px; display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 8px; font-family: var(--serif); color: var(--sumi); position: relative; transition: box-shadow .35s, border-color .35s, border-radius .35s, background .35s; }
+  .paper::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(192,67,61,.35); pointer-events: none; }
+  /* 縦書きの列は幅を決めておく（iPhoneで列の幅がずれて、紙からはみ出すのを防ぐ） */
+  .paper .t { flex: none; width: 1.3em; line-height: 1.3; white-space: nowrap; font-size: 22px; letter-spacing: .5em; color: var(--sumi); writing-mode: vertical-rl; }
+  .paper .mid { display: flex; flex-direction: row; align-items: center; justify-content: center; flex: 1; min-width: 0; }
+  .paper .nm { font-size: calc(var(--fs, 60) * 1px); line-height: 1.12; }
+  .paper .nm.ink { writing-mode: horizontal-tb; }
+  .paper .kn { flex: none; width: 1.5em; line-height: 1.5; white-space: nowrap; font-size: 13px; letter-spacing: .15em; color: var(--sumi-soft); writing-mode: vertical-rl; order: -1; margin-right: 4px; }
+  .paper .side { flex: none; display: flex; flex-direction: row-reverse; align-items: flex-start; font-size: 13px; letter-spacing: .08em; color: var(--sumi-soft); }
+  .paper .side > span { flex: none; display: block; width: 1.65em; line-height: 1.65; white-space: nowrap; writing-mode: vertical-rl; }
+  .paper .side { align-self: flex-end; margin-bottom: 38px; }
+  .paper .in { position: absolute; left: 22px; bottom: 24px; width: 30px; height: 30px; } /* 書家の印 */
+  .paper .ph { color: #a59d8e; }
+  /* 選んだ飾り方で、見本のふちが変わる */
+  .paper[data-style=frame] { box-shadow: 0 0 0 12px #6b4a32, 0 0 0 14px #4a3222, 0 26px 40px -16px rgba(42,42,42,.5); border-radius: 0; margin: 14px; }
+  .paper[data-style=canvas] { box-shadow: 5px 5px 0 #ddd6c8, 0 22px 36px -16px rgba(42,42,42,.5); background: #fff repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 1px, transparent 1px 3px); margin: 14px; }
+  .paper[data-style=acrylic] { box-shadow: 0 0 0 12px rgba(214,232,236,.75), 0 0 0 13px #b9d0d6, 0 26px 40px -16px rgba(42,42,42,.45); border-radius: 2px; margin: 14px; }
+  .paper[data-style=paper] { margin: 14px; }
+  .paper[data-style=canvas]::before, .paper[data-style=acrylic]::before { display: none; }
+  .preview .cap { font-size: 15px; color: var(--usuzumi); margin-top: 28px; line-height: 1.8; }
+  @media (max-width: 960px) { .preview { position: static; max-width: 300px; margin: 0 auto 40px; order: -1; } }
+
+  /* スマホ：飾り方のすぐ横に小さな見本、確認欄に大きな見本 */
+  .paper.mini { display: none; }
+  @media (max-width: 960px) {
+    .step-style { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 26px; align-items: start; }
+    .step-style legend { grid-column: 1 / -1; }
+    .paper.mini { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: sticky; top: 96px; margin: 10px 0 10px 8px; padding: 12px 4px; }
+    .paper.mini::before { inset: 5px; }
+    .paper.mini .in { left: 9px; bottom: 9px; width: 15px; height: 15px; }
+    .paper.mini .t { writing-mode: horizontal-tb; font-size: 11px; letter-spacing: .3em; margin-right: -.3em; }
+    .paper.mini .nm { font-size: calc(var(--fs, 40) * 1px); }
+    .paper.mini[data-style=frame] { box-shadow: 0 0 0 7px #6b4a32, 0 0 0 8px #4a3222, 0 14px 20px -10px rgba(42,42,42,.5); margin: 10px 0 10px 8px; }
+    .paper.mini[data-style=acrylic] { box-shadow: 0 0 0 7px rgba(214,232,236,.75), 0 0 0 8px #b9d0d6, 0 14px 20px -10px rgba(42,42,42,.45); margin: 10px 0 10px 8px; }
+    .paper.mini[data-style=canvas], .paper.mini[data-style=paper] { margin: 10px 0 10px 8px; }
+    form .preview { order: 0; margin: 0 auto 32px; width: 100%; }
+  }
+  @media (max-width: 640px) { .step-style .style-opt { padding: 18px 16px 14px; gap: 2px 8px; } .step-style .style-opt .nm { letter-spacing: 0; font-size: 18px; } .step-style .style-opt .pr { letter-spacing: 0; font-size: 19px; } .step-style .style-opt .mark { display: none; } .step-style .style-opt:has(input:checked) .nm { color: var(--shu); } }
+  .after-total { margin: 14px 0 24px; font-size: 17px; }
+  .after-total b { display: block; }
+  .safe { margin: 14px 0 20px; padding: 14px 18px; background: var(--washi-2); border-radius: 10px; font-size: 17px; line-height: 1.8; }
+  .safe b { display: block; }
+
+  .delivery { margin: 44px 0 0; border-top: 1px solid var(--kinari); }
+  .delivery > div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--kinari); font-size: 17px; }
+  .delivery dt { color: var(--sumi-soft); font-size: 17px; }
+  .delivery dd { margin: 0; }
+
+  .samples { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .samples li { aspect-ratio: 4 / 5; border-radius: 10px; border: 1px dashed var(--usuzumi); display: grid; place-items: center; color: var(--usuzumi); font-size: 16px; text-align: center; background: #fff; }
+  @media (max-width: 760px) { .samples { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 380px) { .btn[type="submit"] { font-size: 15.5px; padding-left: 8px; padding-right: 8px; white-space: nowrap; } }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="index.html" aria-label="清楓習字教室 ホーム">
+      <span class="seal">清楓</span>
+      <span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"><small>SAYAKA CALLIGRAPHY</small></span>
+    </a>
+    <button class="menu-btn" aria-label="メニュー" aria-expanded="false"><span></span></button>
+    <nav class="gnav" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="lesson.html">教室・料金</a>
+      <a href="himeji.html">姫路教室</a>
+      <a href="meimei.html" aria-current="page">命名書</a>
+      <a href="works.html">書を贈る・飾る</a>
+      <a href="profile.html">講師紹介</a>
+      <a class="btn btn-line btn-sm" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINEで相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap crumb"><a href="index.html">ホーム</a> ／ 命名書</div>
+
+  <section class="section" style="padding-top:24px">
+    <div class="wrap mm-head">
+      <figure class="reveal"><img src="assets/img/hero-aiketsu.webp" alt="講師が筆で書いた作品"></figure>
+      <div class="reveal">
+        <span class="eyebrow">お名前の書</span>
+        <h1>命名書</h1>
+        <p class="lead">考えて、迷って、決めた名前。<br>いつかその子に「あなたの名前はね」と話す日まで、残る一枚を筆でお書きします。</p>
+        <p class="from">5,500<small>円〜</small><span>税込・送料込み／のし・ギフト包装は300円</span></p>
+        <p style="margin-top:26px"><a class="btn btn-shu btn-lg" href="#make"><span class="arrow">命名書をつくる</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-washi2">
+    <div class="wrap split">
+      <figure class="wide reveal"><img src="assets/img/name-canvas.webp" srcset="assets/img/name-canvas-640.webp 640w, assets/img/name-canvas.webp 1000w" sizes="(max-width: 760px) 92vw, 46vw" alt="キャンバスに「明日翔」「紗英」とお名前を書いた2つの命名書" loading="lazy"><figcaption class="note" style="margin-top:12px">キャンバスの命名書。10,000円でお書きします</figcaption></figure>
+      <div class="reveal">
+        <h2 class="h-sec">最初の贈りものを、<br><em>いつまでも。</em></h2>
+        <p>お七夜に。お宮参りに。<br>赤ちゃんの横に、名前を書いた一枚を置いて。</p>
+        <p>その写真は、何年経っても家族の宝ものになります。</p>
+        <blockquote class="mm-voice">「あなたに書いてもらって、<br class="sp-only">本当に良かった」<cite>命名書をご依頼いただいた方</cite></blockquote>
+        <p>おじいちゃん、おばあちゃんからの贈りものにも。のしとギフト包装は、300円でおつけします。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="make" aria-label="ご注文内容の入力">
+    <div class="wrap order-layout">
+      <form id="meimei-form" novalidate>
+        <fieldset class="step step-style">
+          <legend><span class="no">1</span>飾り方を選ぶ</legend>
+          <div class="paper mini" data-style="" aria-hidden="true"><div class="t">命名</div><span class="nm ink ph" data-pv-mini>田中陽葵</span><img class="in" src="assets/img/seal-keishu-2.webp" width="210" height="210" alt="" decoding="async"></div>
+          <div class="style-opts">
+            <label class="style-opt">
+              <input type="radio" name="style" value="paper" required><span class="mark"></span>
+              <span class="nm">紙のみ</span>
+              <span class="ds">お手持ちの額やアルバムに</span>
+              <span class="pr"><span data-price="paper">5,500</span><small>円</small></span>
+            </label>
+            <label class="style-opt">
+              <input type="radio" name="style" value="frame"><span class="mark"></span>
+              <span class="badge">迷ったら</span>
+              <span class="nm">額込み</span>
+              <span class="ds">A4サイズ。届いてすぐに飾れます</span>
+              <span class="pr"><span data-price="frame">6,500</span><small>円</small></span>
+            </label>
+            <label class="style-opt">
+              <input type="radio" name="style" value="canvas"><span class="mark"></span>
+              <span class="nm">キャンバス</span>
+              <span class="ds">額がなくても、そのまま飾れます</span>
+              <span class="pr"><span data-price="canvas">10,000</span><small>円</small></span>
+            </label>
+            <label class="style-opt">
+              <input type="radio" name="style" value="acrylic"><span class="mark"></span>
+              <span class="nm">アクリル</span>
+              <span class="ds">A4サイズ。透明感のある特別な仕立て</span>
+              <span class="pr"><span data-price="acrylic">15,000</span><small>円</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="no">2</span>書く内容を入れる</legend>
+          <p class="fields-lead"><b>赤いところ</b>は必ず入れてください。<br class="sp-only">ほかは空いたままでも大丈夫です。</p>
+          <div class="fields">
+            <label class="field">
+              <span class="lb">書くお名前<span class="req">必須</span></span>
+              <input type="text" name="name" required maxlength="20" placeholder="例：田中陽葵" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="lb">ふりがな<span class="req">必須</span></span>
+              <span><input type="text" name="kana" required maxlength="40" pattern="[ぁ-ゖァ-ヶー・\s　]+" title="ひらがなで入れてください" placeholder="例：たなか ひまり" autocomplete="off"><span class="hint bad" data-kana-hint></span></span>
+            </label>
+            <label class="field">
+              <span class="lb">生年月日<span class="req">必須</span></span>
+              <span><input type="date" name="birth" required><span class="hint" data-wareki></span></span>
+            </label>
+            <label class="field">
+              <span class="lb">ご両親</span>
+              <input type="text" name="parents" maxlength="40" placeholder="例：父 〇〇・母 〇〇" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="lb">体重</span>
+              <span class="unit"><input type="number" name="weight" inputmode="numeric" min="300" max="7000" step="1" placeholder="例：3000"><span>g</span></span>
+            </label>
+            <label class="field">
+              <span class="lb">身長</span>
+              <span class="unit"><input type="number" name="height" inputmode="decimal" min="20" max="70" step="0.1" placeholder="例：49.5"><span>cm</span></span>
+            </label>
+            <label class="field wide">
+              <span class="lb">ご要望</span>
+              <textarea name="request" rows="2" maxlength="200" placeholder="例：書体の雰囲気、のしの表書きなど"></textarea>
+            </label>
+            <label class="field">
+              <span class="lb">のし・包装</span>
+              <span class="check"><input type="checkbox" name="gift"><span>つける<small>（300円）</small></span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="no">3</span>お届け先を入れる</legend>
+          <p class="fields-lead">贈り先へ直接お送りすることもできます。<br class="sp-only">その場合は、贈り先の方のご住所を入れてください。</p>
+          <div class="fields">
+            <label class="field">
+              <span class="lb">受け取る方<span class="req">必須</span></span>
+              <span><input type="text" name="to" required maxlength="40" placeholder="例：田中太郎" autocomplete="name"></span>
+            </label>
+            <label class="field">
+              <span class="lb">郵便番号<span class="req">必須</span></span>
+              <span><input type="tel" name="zip" required maxlength="8" pattern="[0-9０-９]{3}[\-－ー]?[0-9０-９]{4}" placeholder="670-0000" autocomplete="postal-code"><span class="hint bad" data-hint="zip"></span><span class="hint zip-tip">入れると、ご住所が町名まで出ます</span></span>
+            </label>
+            <label class="field">
+              <span class="lb">ご住所<span class="req">必須</span></span>
+              <span><textarea rows="3" name="addr" required maxlength="120" placeholder="例：兵庫県姫路市〇〇町1-2-3 〇〇マンション101" autocomplete="street-address"></textarea><span class="hint bad" data-addr-note aria-live="polite"></span></span>
+            </label>
+            <label class="field">
+              <span class="lb">電話番号<span class="req">必須</span></span>
+              <span><input type="tel" name="tel" required maxlength="14" pattern="[0-9０-９\-－ー]{10,14}" placeholder="090-0000-0000" autocomplete="tel"><span class="hint bad" data-hint="tel"></span></span>
+            </label>
+          </div>
+          <p class="note addr-note">お届け先は、発送とご連絡のためだけに使います。この画面からは、どこにも送られません。LINEで送ったときに、はじめて講師に届きます。</p>
+        </fieldset>
+
+        <fieldset class="step">
+          <legend><span class="no">4</span>見本を見て確かめる</legend>
+          <div class="confirm">
+            <p class="warn">ご入力いただいた内容が、<strong>そのまま清書の最終内容</strong>となります。お支払い後の書き直し・修正はお受けしておりませんので、お名前の漢字・ふりがな・生年月日・お届け先などを、いま一度お確かめください。</p>
+            <p class="safe"><b>届いた命名書に、破損や書き間違いがあったとき</b>到着後7日以内にLINEでご連絡ください。送料はこちらで負担し、書き直してお届けします。</p>
+            <label class="check">
+              <input type="checkbox" name="agree" required>
+              <span>入力内容に誤りがないことを確認しました<span class="req" style="margin-left:8px">必須</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="left" data-left role="group" aria-label="まだ入れていないところ"><p data-left-text></p><div data-left-list></div></div>
+        <div class="total-box">
+          <div>
+            <p class="lbl" data-total-label>飾り方を選ぶと、金額が出ます</p>
+            <p class="sum" data-sum hidden><span data-total></span><small>円</small></p>
+          </div>
+          <button class="btn btn-shu" type="submit">LINEで送る文をつくる</button>
+        </div>
+        <p class="after-total"><b>押すと、LINEで送る文ができます。</b>あとはコピーして、LINEのトークに貼り付けて送るだけです。</p>
+        <div class="msg-box" id="line-order" tabindex="-1" hidden>
+          <h3>この文を、LINEで送ってください</h3>
+          <p class="bubble" data-order-text></p>
+          <ol class="line-steps">
+            <li><b>すぐ下の緑のボタンを押す</b><span>送る文がコピーされて、LINEが開きます</span></li>
+            <li><b>トークに貼り付ける</b><span>文字を打つところを長押しして「ペースト（貼り付け）」</span></li>
+            <li><b>送信する</b><span>講師からお返事します</span></li>
+          </ol>
+          <div class="row">
+            <a class="btn btn-line" data-copy-open href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">文をコピーしてLINEを開く</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy>コピーだけする</button>
+          </div>
+          <p class="done" role="status" aria-live="polite"></p>
+        </div>
+        <p class="note">ご注文はLINEで承ります。このページで入力しただけでは、まだ注文になりません。振込先は、LINEのお返事でお伝えします。</p>
+
+        <dl class="delivery">
+          <div><dt>納期の目安</dt><dd>ご注文から2週間以内に発送します。お日にちが決まっている場合は、ご注文前に<a href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINE</a>でご相談ください。</dd></div>
+          <div><dt>送料</dt><dd>全国無料（価格に含まれています）。海外への発送は、送料を実費でご負担いただきます。LINEでご相談ください。</dd></div>
+          <div><dt>お支払い</dt><dd>銀行振込です。ご注文から3日以内にお願いします。振込先は、LINEでお伝えします。振込手数料は、お客さまのご負担となります。</dd></div>
+        </dl>
+      </form>
+
+      <aside class="preview" aria-label="命名書のイメージ">
+        <h3>お届けする命名書のイメージ</h3>
+        <div class="paper" data-style="" aria-hidden="true">
+          <div class="t">命名</div>
+          <div class="mid"><span class="nm ink ph" data-pv="name">田中陽葵</span><span class="kn" data-pv="kana">たなか ひまり</span></div>
+          <div class="side" data-pv="side"><span class="ph">令和〇年〇月〇日生</span></div><img class="in" src="assets/img/seal-keishu-2.webp" width="210" height="210" alt="" decoding="async">
+        </div>
+        <p class="cap"><span data-pv-style>命名書</span>のイメージです。文字はお手本風の書体で表示しています。実際の文字の配置や大きさは、書家がお名前に合わせて整えます。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-washi2">
+    <div class="wrap">
+      <div class="center reveal">
+        <h2 class="h-sec">この手で、<br class="sp-only">お名前を書きます</h2>
+        <p class="lead">命名書をお書きする講師の、これまでの作品です。</p>
+      </div>
+      <div class="works-row reveal">
+        <figure style="--ar:1.333"><img src="assets/img/work-kansha.webp" srcset="assets/img/work-kansha-640.webp 640w, assets/img/work-kansha.webp 1080w" sizes="(max-width: 760px) 92vw, 46vw" alt="色紙「感謝」、短冊「一期一会」、額装「心」" loading="lazy"><figcaption>色紙・短冊・額装</figcaption></figure>
+        <figure style="--ar:1.637"><img src="assets/img/meimei-album.webp" alt="手形・足形と一緒に額に収めた「優介」さんの命名書" loading="lazy"><figcaption>「優介」さんの命名書。額は、お客さまがご用意されたものです</figcaption></figure>
+        <figure style="--ar:0.903"><img src="assets/img/work-saku.webp" alt="立体の花をあしらった「咲」" loading="lazy"><figcaption>花をあしらった「咲」</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="center reveal">
+        <span class="eyebrow">ご質問</span>
+        <h2 class="h-sec">命名書のよくあるご質問</h2>
+      </div>
+      <div class="faq reveal" style="margin-top:20px">
+        <details><summary>ご注文後に内容を直していただけますか？</summary><div class="a"><p>ご入力いただいた内容が、そのまま清書の最終内容となります。お支払い後の書き直し・修正はお受けしておりませんので、ご注文前にお名前の漢字・ふりがな・生年月日などをよくお確かめください。ご入力内容の誤りによる書き直しは、新たなご注文として承ります。</p></div></details>
+        <details><summary>届いた命名書に、書き間違いや破損があったら？</summary><div class="a"><p>破損や、こちらの書き間違いがあった場合は、到着後7日以内にLINEでご連絡ください。送料はこちらで負担し、書き直してお届けします。</p></div></details>
+        <details><summary>書いてもらう前に確認できますか？</summary><div class="a"><p>命名書は、ご入力いただいた内容をもとにそのまま清書いたします。書体の雰囲気などのご希望は、ご要望欄にお書き添えください。ご注文前にご相談されたいことがあれば、LINEでお気軽にお声がけください。</p></div></details>
+        <details><summary>お<ruby>七夜<rt>しちや</rt></ruby>や出産祝いに間に合いますか？</summary><div class="a"><p>ご注文から2週間以内に発送します。お日にちが決まっている場合は、ご注文前にLINEでご希望の日をお知らせください。間に合うかどうかをお伝えします。</p></div></details>
+        <details><summary>ギフトとして直接送れますか？</summary><div class="a"><p>はい。ご注文の「お届け先」に、贈り先のご住所を入れてください。のし・ギフト包装は、300円でおつけします。</p></div></details>
+        <details><summary>体重や身長も書いてもらえますか？</summary><div class="a"><p>はい。出生時の体重（g）と身長（cm）をご入力いただくと、生年月日と並べてお書きします。空欄の場合は書きません。</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="fixed-cta">
+  <a class="btn btn-shu" href="#make">命名書をつくる</a>
+  <a class="btn btn-line" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener" style="flex:.8">LINEで相談</a>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="seal">清楓</span><span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"></span></a>
+        <p style="margin-top:18px">講師　牛谷 日出心（うしたに ひでこ）<br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
+      </div>
+      <div>
+        <h4>メニュー</h4>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="lesson.html">教室・料金</a></li>
+          <li><a href="himeji.html">姫路教室</a></li>
+          <li><a href="meimei.html">命名書</a></li>
+          <li><a href="works.html">書を贈る・飾る</a></li>
+          <li><a href="profile.html">講師紹介</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>お問い合わせ</h4>
+        <ul>
+          <li><a href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINE（お問い合わせ・ご予約）</a></li>
+          <li><a href="https://www.instagram.com/sayakaclass0506" target="_blank" rel="noopener">Instagram 教室 @sayakaclass0506</a></li>
+          <li><a href="https://www.instagram.com/keisyu.eisuian" target="_blank" rel="noopener">Instagram 作品 @keisyu.eisuian</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="footer-lang" aria-label="Language"><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></nav>
+    <div class="copy">© <span data-year>2026</span> 清楓習字教室　<a href="privacy.html">アクセス解析について</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/phrase.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/zip.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('meimei-form');
+  var prices = { paper: 5500, frame: 6500, canvas: 10000, acrylic: 15000 };
+  var GIFT = 300; // のし・ギフト包装
+  var labels = { paper: '紙のみ', frame: '額込み', canvas: 'キャンバス', acrylic: 'アクリル' };
+  var yen = function (n) { return Number(n).toLocaleString('ja-JP'); };
+  var box = document.getElementById('line-order');
+  var $ = function (s) { return document.querySelector(s); };
+
+  // 価格はショップの catalog.json と同じものを使う（読めないときは上の値）
+  fetch('/shop/catalog.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+    var s = c && c.meimei && c.meimei.styles; if (!s) return;
+    Object.keys(s).forEach(function (k) { prices[k] = s[k].price; labels[k] = s[k].label; });
+    document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = yen(prices[el.dataset.price]); });
+    update();
+  }).catch(function () {});
+
+  var KN = '〇一二三四五六七八九';
+  function kanji(n) {
+    if (n < 10) return KN[n];
+    var t = Math.floor(n / 10), o = n % 10;
+    return (t > 1 ? KN[t] : '') + '十' + (o ? KN[o] : '');
+  }
+  function wareki(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (!m) return '';
+    var y = +m[1], mo = +m[2], d = +m[3], era, ey;
+    if (y > 2019 || (y === 2019 && mo >= 5)) { era = '令和'; ey = y - 2018; } else { era = '平成'; ey = y - 1988; }
+    return era + (ey === 1 ? '元' : kanji(ey)) + '年' + kanji(mo) + '月' + kanji(d) + '日生';
+  }
+  function half(s) { return s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[－ー]/g, '-'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var shown = '';
+  var mini = $('[data-pv-mini]');
+  // スマホでは、大きな見本を「見本を見て確かめる」のところに置く
+  var side = $('.preview'), home = side.parentNode, confirmBox = form.querySelector('.confirm'), small = matchMedia('(max-width: 960px)');
+  function place() { if (small.matches) confirmBox.parentNode.insertBefore(side, confirmBox); else home.appendChild(side); }
+  place(); small.addEventListener('change', place);
+  // 文字が多いときは、紙に収まる大きさまで小さくする
+  function fit() {
+    var paper = $('[data-pv=side]').parentNode, cs = getComputedStyle(paper);
+    var H = paper.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); if (!(H > 0)) return;
+    function len(el) { var g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect().height; }
+    function size(box, cols, H) {
+      box.style.fontSize = '13px';
+      var L = Math.max.apply(null, cols.map(len)), fs = Math.max(10, Math.min(13, 13 * H * .7 / L));
+      if (L * fs / 13 > H * .96) fs = 13 * H * .96 / L;
+      box.style.fontSize = fs + 'px';
+    }
+    var sd = $('[data-pv=side]'), kn = $('[data-pv=kana]');
+    size(sd, [].slice.call(sd.children), H - 38); size(kn, [kn], H); // 38：左下の印の分
+  }
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  function update() {
+    box.hidden = true; // 内容を変えたら、古い文を送らないように隠す
+    var f = form.elements, st = f.style.value;
+    $('[data-sum]').hidden = !st;
+    if (st) $('[data-total]').textContent = yen(prices[st] + (f.gift.checked ? GIFT : 0));
+    $('[data-total-label]').textContent = st ? labels[st] + (f.gift.checked ? '・のし包装' : '') + '・税込・送料込み' : '飾り方を選ぶと、金額が出ます';
+
+    // イメージ
+    var nm = f.name.value.trim() || '田中陽葵';
+    if (nm !== shown) { // 名前が変わったときだけ書き直す
+      shown = nm; window.sayakaInk($('[data-pv=name]'), nm);
+      $('[data-pv=name]').style.setProperty('--fs', Math.min(60, 200 / Array.from(nm).length));
+      window.sayakaInk(mini, nm); mini.style.setProperty('--fs', Math.min(40, 112 / Array.from(nm).length));
+    }
+    document.querySelectorAll('.paper').forEach(function (p) { p.dataset.style = st; }); mini.classList.toggle('ph', !f.name.value.trim()); $('[data-pv-style]').textContent = labels[st] || '命名書';
+    $('[data-pv=name]').classList.toggle('ph', !f.name.value.trim());
+    $('[data-pv=kana]').textContent = f.kana.value.trim() || 'たなか ひまり';
+    var side = [];
+    var w = wareki(f.birth.value);
+    side.push(w ? esc(w) : '<span class="ph">令和〇年〇月〇日生</span>');
+    var body = [];
+    if (f.weight.value) body.push('体重 ' + esc(f.weight.value) + 'g');
+    if (f.height.value) body.push('身長 ' + esc(f.height.value) + 'cm');
+    if (body.length) side.push(body.join('　'));
+    var pa = f.parents.value.trim();
+    if (pa.length > 12) pa.split(/[・、,，\/／\s　]+(?=母)/).forEach(function (x) { side.push(esc(x)); }); // 長いときは、父と母で列を分ける
+    else if (pa) side.push(esc(pa));
+    $('[data-pv=side]').innerHTML = side.map(function (x) { return x.indexOf('<span') === 0 ? x : '<span>' + x + '</span>'; }).join('');
+    fit();
+
+    var future = f.birth.value && f.birth.validity.rangeOverflow;
+    $('[data-wareki]').textContent = !f.birth.value ? '押すと、日付を選べます' : future ? '今日より先の日付になっています' : w;
+    $('[data-wareki]').classList.toggle('bad', !!future);
+    hints();
+    $('[data-kana-hint]').textContent = f.kana.value.trim() && !f.kana.checkValidity() ? 'ひらがなで入れてください' : '';
+    left();
+  }
+
+  var now = new Date(); form.elements.birth.max = [now.getFullYear(), ('0' + (now.getMonth() + 1)).slice(-2), ('0' + now.getDate()).slice(-2)].join('-');
+
+  // まだ入れていない「必須」を並べる。押すと、その欄へ移る
+  var MUST = [['style', '飾り方'], ['name', '書くお名前'], ['kana', 'ふりがな'], ['birth', '生年月日'], ['to', '受け取る方'], ['zip', '郵便番号'], ['addr', 'ご住所'], ['tel', '電話番号'], ['agree', '確認のチェック']], before;
+  window.sayakaZip.bind(form.elements.zip, form.elements.addr, $('[data-addr-note]'), true);
+  function hints() {
+    var f = form.elements;
+    [['zip', '数字7けたで入れてください'], ['tel', '数字で入れてください（市外局番から）']].forEach(function (h) { var el = f[h[0]]; $('[data-hint=' + h[0] + ']').textContent = el.value.trim() && !el.checkValidity() && document.activeElement !== el ? h[1] : ''; });
+  }
+  function missing() {
+    var f = form.elements;
+    return MUST.filter(function (m) { return m[0] === 'agree' ? !f.agree.checked : !f[m[0]].value.trim() || (m[0] !== 'style' && !f[m[0]].checkValidity()); });
+  }
+  function go(name) {
+    var el = form.elements[name]; if (name === 'style') el = el[0];
+    (el.closest('.field, .check') || el.closest('.step')).scrollIntoView({ block: name === 'style' ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    el.focus({ preventScroll: true });
+  }
+  function left() {
+    ['name', 'kana', 'birth', 'to', 'zip', 'addr', 'tel'].forEach(function (n) { var el = form.elements[n], ok = !!el.value.trim() && el.checkValidity(), row = el.closest('.field'); row.classList.toggle('ok', ok); row.querySelector('.req').textContent = ok ? '✓ 済み' : '必須'; });
+    var m = missing(), key = m.map(function (x) { return x[0]; }).join();
+    if (key === before) return; before = key;
+    $('[data-left]').classList.toggle('done', !m.length);
+    $('[data-left-text]').textContent = m.length ? 'あと' + m.length + 'つ入れると、送る文ができます' : '✓ 全部入りました。下のボタンを押してください';
+    var list = $('[data-left-list]'); list.textContent = '';
+    m.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.addEventListener('click', function () { go(x[0]); }); list.appendChild(b); });
+  }
+
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('focusout', function () { setTimeout(hints, 0); });
+  update();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = missing(); if (m.length) { go(m[0][0]); return; }
+    if (!form.reportValidity()) return;
+    var f = form.elements;
+    var t = function (n) { return f[n].value.trim(); };
+    var lines = [
+      '【命名書の注文】',
+      '飾り方：' + labels[f.style.value] + '（' + yen(prices[f.style.value]) + '円）',
+      'お名前：' + t('name'),
+      'ふりがな：' + t('kana'),
+      '生年月日：' + f.birth.value.replace(/-/g, '/') + '（' + wareki(f.birth.value) + '）'
+    ];
+    if (t('parents')) lines.push('ご両親：' + t('parents'));
+    if (f.weight.value) lines.push('体重：' + f.weight.value + 'g');
+    if (f.height.value) lines.push('身長：' + f.height.value + 'cm');
+    if (t('request')) lines.push('ご要望：' + t('request'));
+    lines.push('のし・ギフト包装：' + (f.gift.checked ? 'つける（' + GIFT + '円）' : 'つけない'));
+    lines.push('合計：' + yen(prices[f.style.value] + (f.gift.checked ? GIFT : 0)) + '円（税込・送料込み）');
+    lines.push('', '【お届け先】', '受け取る方：' + t('to'), '郵便番号：' + half(t('zip')), 'ご住所：' + t('addr'), '電話番号：' + half(t('tel')), '');
+    lines.push('入力内容の確認：確認しました');
+    box.querySelector('[data-order-text]').textContent = lines.join('\n');
+    box.querySelector('.done').textContent = ''; box.querySelector('.line-steps').classList.remove('copied');
+    box.hidden = false;
+    if (window.sayakaTrack) window.sayakaTrack('meimei_text_created', { style: f.style.value });
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    box.focus({ preventScroll: true });
+  });
+})();
+</script>
+
+</body>
+</html>

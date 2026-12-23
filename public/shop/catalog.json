@@ -1,0 +1,56 @@
+{
+  "works": {
+    "wa": {
+      "name": "和",
+      "format": "色紙額",
+      "price": null,
+      "url": "/shop/works/wa/"
+    },
+    "kansha": {
+      "name": "感謝",
+      "format": null,
+      "price": null,
+      "url": "/shop/works/kansha/"
+    },
+    "fuku": {
+      "name": "福",
+      "format": "はがき額",
+      "price": null,
+      "url": "/shop/works/fuku/"
+    },
+    "en": {
+      "name": "縁",
+      "format": "色紙額",
+      "price": null,
+      "url": "/shop/works/en/"
+    },
+    "nichinichi": {
+      "name": "日日是好日",
+      "format": "掛け軸",
+      "price": null,
+      "url": "/shop/works/nichinichi/"
+    }
+  },
+  "meimei": {
+    "name": "命名書",
+    "url": "/shop/order/meimei/",
+    "styles": {
+      "paper": {
+        "label": "紙のみ",
+        "price": 5500
+      },
+      "frame": {
+        "label": "額込み",
+        "price": 6500
+      },
+      "canvas": {
+        "label": "キャンバス",
+        "price": 10000
+      },
+      "acrylic": {
+        "label": "アクリル",
+        "price": 15000
+      }
+    }
+  }
+}

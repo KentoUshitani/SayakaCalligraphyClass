@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>書を贈る・飾る｜言葉の書・表札・看板・のし書き — 清楓習字教室</title>
+<link rel="canonical" href="https://sayaka-calligraphy-class.com/works.html">
+<meta name="claude:search" content="書の依頼ページ。言葉と大きさを選ぶと見本と価格の目安が出て、LINEで送る相談文ができる。表札・看板・のし書きの料金、作品例、依頼の流れものっている。和紙色と墨・朱の和風デザイン。書道作品のオーダーページ。">
+<meta name="description" content="日本習字八段位の書家 牛谷日出心（永翠庵 桂秀）が、贈る言葉・飾る言葉を一枚ずつ手書きします。手のひらの書2,200円〜、額装9,800円〜、表札10,000円〜。看板・のし書き・横断幕も。税込・送料込み（国内）、ご相談はLINEで。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sayaka-calligraphy-class.com/works.html">
+<meta property="og:title" content="ありがとうを、書にして。｜書を贈る・飾る">
+<meta property="og:description" content="贈る言葉、飾る言葉、表札や看板を一枚ずつ手書きで。2,200円から、税込・送料込み（国内）。">
+<meta property="og:image" content="https://sayaka-calligraphy-class.com/assets/img/work-kansha.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .menu-item { background: #fff; border-radius: var(--radius); padding: 32px 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .menu-item .ji { font-family: var(--serif); font-size: 46px; color: var(--shu); line-height: 1; margin-bottom: 14px; }
+  .menu-item h3 { font-size: 23px; margin-bottom: 8px; }
+  .menu-item p { font-size: 17px; color: var(--sumi-soft); flex: 1; }
+  .menu-item .price { font-family: var(--serif); font-size: 28px; border-top: 1px dashed var(--kinari); padding-top: 14px; }
+  .menu-item .price-list .price { font-size: 24px; border-top: 0; padding-top: 0; }
+  .menu-item p.note { flex: none; }
+  .menu-item .price small { font-family: var(--sans); font-size: 16px; }
+  .menu-item .price.ask { color: var(--shu); font-size: 24px; }
+  .menu-item .ph { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; margin-bottom: 18px; }
+  .menu-item .ph.ji { display: grid; place-items: center; background: var(--washi-2); font-size: 72px; }
+  .to-meimei { background: var(--sumi); color: var(--washi); text-decoration: none; }
+  .menu-item.to-meimei p { color: rgba(250,248,243,.78); }
+  .menu-item.to-meimei .price { border-color: rgba(255,255,255,.22); }
+  .to-meimei .more { font-size: 17px; font-weight: 700; margin-top: 10px; }
+  .words { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 36px; }
+  .word { grid-column: span 2; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 170px; padding: 26px 24px; background: #fff; border-radius: 14px; box-shadow: var(--shadow); text-decoration: none; color: inherit; transition: transform .3s; }
+  .word:nth-child(4) { grid-column: span 2; }
+  .word.wide { grid-column: span 4; background: var(--sumi); color: var(--washi); }
+  .word:hover { transform: translateY(-4px); }
+  .word b { font-family: var(--serif); font-size: 50px; line-height: 1.2; letter-spacing: .1em; font-weight: 700; }
+  .word span { font-size: 17px; opacity: .78; }
+  button.word { border: 0; font-family: inherit; text-align: left; line-height: 1.7; letter-spacing: .04em; cursor: pointer; }
+  .word[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--shu), var(--shadow); }
+  .pick { display: grid; grid-template-columns: 270px 1fr; gap: 48px; align-items: center; max-width: 860px; margin: 32px auto 0; padding: 36px; background: var(--washi-2); border-radius: 18px; scroll-margin-top: 84px; }
+  .pick .hanshi { aspect-ratio: 243 / 334; }
+  .pick .ink { font-size: calc(var(--fs, 6) * 1rem); padding-top: 24px; }
+  .rakkan { position: absolute; left: 7%; bottom: 5%; width: 11.5%; display: grid; gap: 5px; } .rakkan img { width: 100%; height: auto; display: block; }
+  .pick .own, .pick legend { display: block; padding: 0; font-weight: 700; font-size: 18px; margin-bottom: 8px; }
+  .pick .how { font-size: 17px; line-height: 1.7; letter-spacing: 0; margin: 0 0 10px; }
+  .pick .how b { color: var(--shu); }
+  .pick .in { display: flex; gap: 8px; }
+  .pick .in input { flex: 1; width: 100%; min-width: 0; min-height: 52px; padding: 10px 14px; font: inherit; font-size: 19px; color: var(--sumi); background: #fff; border: 1px solid var(--usuzumi); border-radius: 10px; }
+  .pick .in .btn { flex: none; padding: 12px 20px; }
+  .pick fieldset { border: 0; margin: 22px 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pick fieldset label { position: relative; cursor: pointer; }
+  .pick fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .pick fieldset span { display: block; text-align: center; background: #fff; border: 1px solid var(--kinari); border-radius: 10px; padding: 10px 2px; font-size: 17px; line-height: 1.6; letter-spacing: 0; transition: border-color .2s, box-shadow .2s; }
+  .pick fieldset b { display: block; font-size: 17px; color: var(--shu); }
+  .pick fieldset input:checked + span { border-color: var(--shu); box-shadow: inset 0 0 0 2px var(--shu); }
+  .pick fieldset input:focus-visible + span { outline: 3px solid var(--shu); outline-offset: 3px; }
+  .pick .addr { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 10px; align-items: center; background: #fff; border-radius: 14px; padding: 4px 16px 14px; }
+  .pick .addr legend { float: left; grid-column: 1 / -1; margin: 12px 0 0; width: 100%; }
+  .pick .addr p { grid-column: 1 / -1; margin: 0; font-size: 17px; line-height: 1.7; letter-spacing: 0; color: var(--sumi-soft); }
+  .pick .addr p.at { grid-column: 2; color: var(--sumi); } .pick .addr p.at.bad { color: var(--shu-deep); font-weight: 700; } .pick .addr p.at:empty { display: none; }
+  .pick .addr label { font-size: 17px; font-weight: 700; letter-spacing: 0; }
+  .pick .addr input, .pick .addr textarea { position: static; opacity: 1; width: 100%; height: auto; min-height: 50px; padding: 11px 12px; font: inherit; font-size: 18px; letter-spacing: 0; color: var(--sumi); background: #fff; border: 1px solid var(--usuzumi); border-radius: 10px; cursor: text; }
+  .pick .req { display: inline-block; font-size: 14px; font-weight: 500; padding: 1px 8px; border-radius: 3px; letter-spacing: .08em; }
+  .pick .addr .req { text-align: left; background: var(--shu); color: #fff; border: 0; line-height: 1.7; white-space: nowrap; } .pick .addr label.ok .req { background: #057a37; }
+  .pick .addr label { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; cursor: text; }
+  .pick .addr input:required, .pick .addr textarea:required { border: 2px solid var(--shu); background: #fdf1ee; }
+  .pick .addr label.ok + input, .pick .addr label.ok + textarea { border: 1px solid #057a37; background: #fff; }
+  .pick .addr .at.bad:not(:empty) + .tip, .pick .addr label.ok[for=to-zip] ~ .tip { display: none; }
+  .left { margin: 0 0 16px; padding: 16px 18px; border: 2px solid var(--shu); border-radius: 14px; background: #fdf1ee; }
+  .left p { margin: 0 0 10px; font-weight: 700; font-size: 18px; letter-spacing: 0; } .left div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .left button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--shu); border-radius: 999px; background: #fff; color: var(--shu-deep); font: inherit; font-size: 17px; font-weight: 700; letter-spacing: .02em; cursor: pointer; }
+  .left.done { border-color: #057a37; background: #f0faf3; } .left.done p { margin: 0; color: #057a37; } .left.done div { display: none; }
+  .pick .ask { margin: 14px 0 0; font-size: 17px; line-height: 1.8; letter-spacing: 0; }
+  .pick .btn-line { width: 100%; } .pick .note { margin: 10px 0 0; }
+  @media (max-width: 760px) { .pick { grid-template-columns: 1fr; gap: 22px; padding: 24px 18px; } .pick .hanshi { width: 190px; margin: 0 auto; } .pick .ink { font-size: calc(var(--fs, 6) * .72rem); } }
+  .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 36px; }
+  .size { background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 20px 20px 26px; }
+  .size .pic { height: 300px; display: grid; place-items: center; background: var(--washi); border-radius: 10px; padding: 12px; }
+  .size .pic img { max-width: 100%; max-height: 276px; width: auto; border-radius: 6px; }
+  .size h3 { font-size: 23px; margin: 20px 0 8px; }
+  .size p { font-size: 17px; color: var(--sumi-soft); margin: 0 0 12px; }
+  .size .price { font-family: var(--serif); font-size: 30px; color: var(--shu); }
+  .size .price small { font-family: var(--sans); font-size: 16px; color: var(--sumi); }
+  .gifts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; margin-top: 32px; }
+  .gifts > div { border-top: 1px solid var(--sumi); padding: 18px 0 22px; }
+  .gifts b { font-family: var(--serif); font-size: 20px; letter-spacing: .04em; }
+  .gifts p { font-size: 17px; color: var(--sumi-soft); margin: 8px 0 0; }
+  .guide { margin: 0; } .guide > div { display: grid; grid-template-columns: 5.5em 1fr; gap: 12px; padding: 12px 0; border-top: 1px dashed var(--kinari); font-size: 17px; }
+  .guide dt { font-weight: 700; } .guide dd { margin: 0; }
+  @media (max-width: 900px) { .sizes { grid-template-columns: 1fr; } .size .pic { height: auto; } .size .pic img { max-height: 340px; } .gifts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .words { grid-template-columns: 1fr 1fr; gap: 12px; } .word, .word:nth-child(4) { grid-column: span 1; min-height: 150px; padding: 20px 18px; } .word.wide { grid-column: span 2; } .word b { font-size: 36px; } .word span { font-size: 16px; } }
+  @media (max-width: 900px) { .menu-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .menu-grid { grid-template-columns: 1fr; } }
+
+  .materials { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+  .materials span { padding: 10px 20px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--kinari); font-size: 17px; }
+
+  .promise { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .promise > div { padding: 30px 26px; border-top: 2px solid var(--shu); background: #fff; border-radius: 0 0 12px 12px; }
+  .promise h3 { font-size: 20px; margin-bottom: 10px; }
+  .promise p { font-size: 17px; color: var(--sumi-soft); margin: 0; }
+  @media (max-width: 1000px) { .promise { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .promise { grid-template-columns: 1fr; } }
+
+  .hear { background: #fff; border-radius: var(--radius); padding: 28px 30px; box-shadow: var(--shadow); }
+  .hear h4 { font-size: 19px; margin-bottom: 12px; }
+  .hear ul { margin: 0; padding-left: 1.2em; line-height: 2.1; }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="index.html" aria-label="清楓習字教室 ホーム">
+      <span class="seal">清楓</span>
+      <span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"><small>SAYAKA CALLIGRAPHY</small></span>
+    </a>
+    <button class="menu-btn" aria-label="メニュー" aria-expanded="false"><span></span></button>
+    <nav class="gnav" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="lesson.html">教室・料金</a>
+      <a href="himeji.html">姫路教室</a>
+      <a href="meimei.html">命名書</a>
+      <a href="works.html" aria-current="page">書を贈る・飾る</a>
+      <a href="profile.html">講師紹介</a>
+      <a class="btn btn-line btn-sm" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINEで相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <img class="bg" src="assets/img/workspace.webp" srcset="assets/img/workspace-640.webp 640w, assets/img/workspace.webp 1024w" sizes="(max-width: 760px) 92vw, 46vw" alt="">
+    <div class="wrap">
+      <span class="eyebrow">書のご依頼</span>
+      <h1>ありがとうを、<br>書にして。</h1>
+      <p>あの人に贈る言葉。毎朝、玄関で目に入る言葉。わが家の表札や、お店の看板も。<br class="pc-only">伺った想いを、線の太さや墨の濃さに変えて、一枚ずつ書きます。</p>
+    </div>
+  </section>
+
+  <div class="wrap crumb"><a href="index.html">ホーム</a> ／ 書を贈る・飾る</div>
+
+  <!-- 言葉 -->
+  <section class="section" id="words" style="padding-top:40px">
+    <div class="wrap">
+      <div class="center reveal">
+        <h2 class="h-sec">贈りたい<em>言葉</em>は、<br class="sp-only">どれですか</h2>
+        <p class="lead">言葉を押すと、半紙に書いて見られます。<br>ここにない言葉も、お名前も書きます。</p>
+      </div>
+      <div class="words reveal">
+        <button class="word" type="button" aria-pressed="false" data-word="感謝"><b>感謝</b><span>ありがとうの気持ちを、毎日の景色に</span></button>
+        <button class="word" type="button" aria-pressed="false" data-word="和"><b>和</b><span>家族がやわらかくつながる、穏やかな一文字</span></button>
+        <button class="word" type="button" aria-pressed="false" data-word="福"><b>福</b><span>玄関から、幸せを招き入れる</span></button>
+        <button class="word" type="button" aria-pressed="false" data-word="縁"><b>縁</b><span>めぐり合わせに、感謝をこめて</span></button>
+        <button class="word wide" type="button" aria-pressed="false" data-word="日日是好日"><b>日日是好日</b><span>どの日も、かけがえのない良き一日</span></button>
+      </div>
+      <div class="pick" id="pick">
+        <div class="hanshi"><span class="ink" data-ink role="img" aria-label="「感謝」の見本"></span><span class="rakkan"><img src="assets/img/seal-eisuian-2.webp" width="210" height="210" alt="" decoding="async"><img src="assets/img/seal-keishu-2.webp" width="210" height="210" alt="" decoding="async"></span></div>
+        <div>
+          <label class="own" for="own-word">ほかの言葉やお名前にする</label>
+          <p class="how" id="own-how">言葉を入れて<b>「書く」</b>を押すと、半紙の見本がその言葉に変わります。</p>
+          <div class="in"><input id="own-word" aria-describedby="own-how" type="text" maxlength="8" placeholder="例：笑門来福" autocomplete="off" enterkeyhint="done"><button class="btn btn-shu" type="button" data-write>書く</button></div>
+          <fieldset><legend>大きさを選ぶ</legend>
+            <label><input id="sz-s" type="radio" name="sz" value="手のひらの書（2,200円〜）"><span>手のひら<b>2,200円〜</b></span></label>
+            <label><input id="sz-m" type="radio" name="sz" value="額装（9,800円〜）" checked><span>額装<b>9,800円〜</b></span></label>
+            <label><input id="sz-l" type="radio" name="sz" value="大作（30,000円〜）"><span>大作<b>30,000円〜</b></span></label>
+          </fieldset>
+          <fieldset class="addr"><legend>お届け先</legend>
+            <p>贈り先へ直接お送りすることもできます。その場合は、贈り先の方のご住所を入れてください。</p>
+            <label for="to-name">受け取る方<span class="req">必須</span></label><input id="to-name" required type="text" maxlength="40" autocomplete="name" placeholder="例：田中太郎">
+            <label for="to-zip">郵便番号<span class="req">必須</span></label><input id="to-zip" required type="tel" maxlength="8" pattern="[0-9０-９]{3}[\-－ー]?[0-9０-９]{4}" autocomplete="postal-code" placeholder="670-0000">
+            <p class="at bad" data-hint="to-zip"></p>
+            <p class="at tip">入れると、ご住所が町名まで出ます。</p>
+            <label for="to-addr">ご住所<span class="req">必須</span></label><textarea id="to-addr" required rows="3" maxlength="120" autocomplete="street-address" placeholder="例：兵庫県姫路市〇〇町1-2-3 〇〇マンション101"></textarea>
+            <p class="at bad" data-addr-note aria-live="polite"></p>
+            <label for="to-tel">電話番号<span class="req">必須</span></label><input id="to-tel" required type="tel" maxlength="14" pattern="[0-9０-９\-－ー]{10,14}" autocomplete="tel" placeholder="090-0000-0000">
+            <p class="at bad" data-hint="to-tel"></p>
+            <p>発送とご連絡のためだけに使います。LINEで送るまで、どこにも送られません。</p>
+          </fieldset>
+          <div class="left" data-left role="group" aria-label="まだ入れていないところ"><p data-left-text></p><div data-left-list></div></div>
+          <ol class="line-steps">
+            <li><b>すぐ下の緑のボタンを押す</b><span>送る文がコピーされて、LINEが開きます</span></li>
+            <li><b>トークに貼り付ける</b><span>文字を打つところを長押しして「ペースト（貼り付け）」</span></li>
+            <li><b>空いているところを書く</b><span>贈る相手、届けてほしい日など。<span class="nb">わかるところだけで</span>大丈夫です</span></li>
+            <li><b>送信する</b><span>講師からお返事します</span></li>
+          </ol>
+          <a class="btn btn-line" data-line href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">「感謝」をLINEでお願いする</a>
+          <p class="ask">お見積りは無料です。金額は、LINEでご案内します。<br>先に相談だけしたい方は、<a href="#ask">こちらの文</a>をお使いください。</p>
+          <p class="note">見本はお手本風の書体で表示したイメージです。実際は一枚ずつ手書きします。</p>
+        </div>
+      </div>
+      <div class="sign reveal">
+        <div class="seals"><img src="assets/img/seal-eisuian-2.webp" width="210" height="210" alt="「永翠庵」の印" decoding="async"><img src="assets/img/seal-keishu-2.webp" width="210" height="210" alt="「桂秀」の印" decoding="async"></div>
+        <p><b><img class="fude" src="assets/img/fude-eisuian.webp" width="586" height="132" alt="永翠庵 桂秀"><small>えいすいあん けいしゅう</small></b>講師が書家として作品を書くときの名前です。<br>一枚ずつ手で書いて、お届けします。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 大きさと料金 -->
+  <section class="section bg-washi2" id="price">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">大きさと料金</span>
+        <h2 class="h-sec">机の上から、床の間まで</h2>
+        <p class="lead">飾る場所が決まっていれば、大きさは一緒に選べます。</p>
+      </div>
+      <div class="sizes">
+        <div class="size reveal"><div class="pic"><img src="assets/img/kotoba-card.webp" srcset="assets/img/kotoba-card-640.webp 640w, assets/img/kotoba-card.webp 1000w" sizes="(max-width: 760px) 92vw, 46vw" alt="手のひらサイズの和紙に書いた「許せない自分をゆるす」「ありがとう」" loading="lazy"></div><h3>手のひらの書</h3><p>机や棚にそっと置ける、小さな作品。<br>はがき額・ミニ色紙</p><div class="price">2,200<small>円〜</small></div></div>
+        <div class="size reveal"><div class="pic"><img src="assets/img/work-gaku.webp" alt="額に入れた書「ゆったりのんびり」" loading="lazy"></div><h3>暮らしを彩る額装</h3><p>玄関やリビングに。届いたその日から飾れます。<br>色紙額・額装</p><div class="price">9,800<small>円〜</small></div></div>
+        <div class="size reveal"><div class="pic"><img src="assets/img/himeji-busho.webp" srcset="assets/img/himeji-busho-640.webp 640w, assets/img/himeji-busho.webp 964w" sizes="(max-width: 760px) 92vw, 46vw" alt="武将の名を書いた、背丈より大きな書と講師" loading="lazy"></div><h3>特別な大作</h3><p>床の間やお店の顔になる、存在感のある書。<br>大判・掛け軸</p><div class="price">30,000<small>円〜</small></div></div>
+      </div>
+      <p class="center note" style="margin-top:26px">表示価格はすべて税込・送料込み（国内）です。のし・ギフト包装は300円です。</p>
+    </div>
+  </section>
+
+  <!-- 名入れ・看板 -->
+  <section class="section" id="order">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">オーダー制作</span>
+        <h2 class="h-sec">あなたのためだけに、<br class="sp-only">書くもの</h2>
+        <p class="lead">「この大きさで、いくら？」だけでも、<br class="sp-only">どうぞ。<br class="pc-only">お見積りは無料です。</p>
+      </div>
+      <div class="menu-grid" style="margin-top:36px">
+        <div class="menu-item reveal"><img class="ph" src="assets/img/hyosatsu-tanaka.webp" alt="木の板に濃い墨で「田中」と書いた表札" loading="lazy"><h3>表札</h3><p>毎日「ただいま」と帰る場所の、顔になる一枚。木材用の濃い墨で、文字の配置を下書きで確かめてから書きます。木材の種類によって料金が変わります。ご注文から10日ほどで発送します。</p><div class="price">10,000<small>円〜</small></div></div>
+        <div class="menu-item reveal"><img class="ph" src="assets/img/yamazaki-sign.webp" alt="棚の上に飾った「清楓習字教室」の看板" loading="lazy"><h3>看板・ロゴ</h3><p>扉を開ける前から、お店の人柄が伝わるように。どんなお店にしたいかを伺って、文字を考えます。「いい感じの字だね」と、お店のお客さまから言っていただいたこともあります。</p><div class="price ask">応相談</div></div>
+        <div class="menu-item reveal"><div class="ph ji" aria-hidden="true">祝</div><h3>のし書き・席札・ペナント</h3><p>ご祝儀袋、結婚式の席札、記念のペナントなど。枚数が多いときもご相談ください。</p><div class="price">5,000<small>円〜／10枚</small></div></div>
+        <div class="menu-item reveal"><div class="ph ji" aria-hidden="true">幕</div><h3>横断幕</h3><p>運動会、イベント、スポーツチームの応援などに。遠くからでも想いが届く、力強い字で。</p><div class="price">30,000<small>円〜</small></div></div>
+        <div class="menu-item reveal"><img class="ph" src="assets/img/work-heart.webp" alt="「ありがとう」などの言葉をハートの形に書いた作品" loading="lazy"><h3>オーダーメイド作品</h3><p>座右の銘やお好きな言葉、贈りたい言葉を、大きさ・仕立てからご希望に合わせて書き下ろします。</p><div class="price ask">応相談</div></div>
+        <a class="menu-item to-meimei reveal" href="meimei.html"><img class="ph" src="assets/img/name-canvas.webp" srcset="assets/img/name-canvas-640.webp 640w, assets/img/name-canvas.webp 1000w" sizes="(max-width: 760px) 92vw, 46vw" alt="キャンバスに「明日翔」「紗英」とお名前を書いた2つの命名書" style="object-position:55% 50%" loading="lazy"><h3>命名書</h3><p>赤ちゃんのお名前は、専用のページでお書きしています。</p><div class="price">5,500<small>円〜</small></div><span class="more arrow">命名書のページへ</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品例 -->
+  <section class="section bg-washi2" id="gallery">
+    <div class="wrap">
+      <h2 class="h-sec">これまでの作品</h2>
+      <div class="works-row" style="margin-top:20px">
+        <figure style="--ar:0.800"><img src="assets/img/hyosatsu-tanaka.webp" srcset="assets/img/hyosatsu-tanaka-640.webp 640w, assets/img/hyosatsu-tanaka.webp 792w" sizes="(max-width: 760px) 92vw, 46vw" alt="木の板に濃い墨で「田中」と書いた表札" loading="lazy"><figcaption>木の表札</figcaption></figure>
+        <figure style="--ar:0.800"><img src="assets/img/gojoin-gold.webp" srcset="assets/img/gojoin-gold-640.webp 640w, assets/img/gojoin-gold.webp 800w" sizes="(max-width: 760px) 92vw, 46vw" alt="金色の墨で書いた「姫路城」に日付を書き入れる手元" loading="lazy"><figcaption>金の墨で書く姫路城</figcaption></figure>
+        <figure style="--ar:1.333"><img src="assets/img/work-kansha.webp" srcset="assets/img/work-kansha-640.webp 640w, assets/img/work-kansha.webp 1080w" sizes="(max-width: 760px) 92vw, 46vw" alt="色紙「感謝」、短冊「一期一会」、額装「心」" loading="lazy"><figcaption>色紙・短冊・額装</figcaption></figure>
+        <figure style="--ar:1.672"><img src="assets/img/name-canvas.webp" srcset="assets/img/name-canvas-640.webp 640w, assets/img/name-canvas.webp 1000w" sizes="(max-width: 760px) 92vw, 46vw" alt="キャンバスに「明日翔」「紗英」とお名前を書いた2つの命名書" loading="lazy"><figcaption>命名書（キャンバス）</figcaption></figure>
+        <figure style="--ar:1.161"><img src="assets/img/work-heart.webp" srcset="assets/img/work-heart-640.webp 640w, assets/img/work-heart.webp 900w" sizes="(max-width: 760px) 92vw, 46vw" alt="「愛してます」「感謝してます」「ありがとう」などの言葉をハートの形に書いた作品" loading="lazy"><figcaption>ありがとうを集めたハート</figcaption></figure>
+        <figure style="--ar:1.333"><img src="assets/img/work-coaster.webp" srcset="assets/img/work-coaster-640.webp 640w, assets/img/work-coaster.webp 1000w" sizes="(max-width: 760px) 92vw, 46vw" alt="「楽」「遊」や、ハートの形に言葉を書いた色とりどりの丸いコースター" loading="lazy"><figcaption>言葉をハートの形に書いたコースター</figcaption></figure>
+      </div>
+      <details class="more-works"><summary>ほかの作品も見る（13点）</summary>
+      <div class="works-row" style="margin-top:20px">
+        <figure style="--ar:0.800"><img src="assets/img/hyosatsu-ki.webp" alt="厚みのある木に墨で書いた表札" loading="lazy"><figcaption>厚みのある木の表札</figcaption></figure>
+        <figure style="--ar:0.800"><img src="assets/img/seizan-gojoin.webp" srcset="assets/img/seizan-gojoin-640.webp 640w, assets/img/seizan-gojoin.webp 800w" sizes="(max-width: 760px) 92vw, 46vw" alt="黒と金の墨で書いた「聖山城」の御城印" loading="lazy"><figcaption>聖山城の御城印。1枚ずつ手書き</figcaption></figure>
+        <figure style="--ar:1.245"><img src="assets/img/work-hana.webp" alt="木の枠に飾った、丸い紙に書いた「花」" loading="lazy"><figcaption>飾って楽しむ「花」</figcaption></figure>
+        <figure style="--ar:0.875"><img src="assets/img/work-gaku.webp" alt="額に入れた書「ゆったりのんびり」" loading="lazy"><figcaption>贈りものの小さな額</figcaption></figure>
+        <figure style="--ar:1.335"><img src="assets/img/work-kotoba.webp" srcset="assets/img/work-kotoba-640.webp 640w, assets/img/work-kotoba.webp 1200w" sizes="(max-width: 760px) 92vw, 46vw" alt="和紙に書いた言葉のカード" loading="lazy"><figcaption>和紙の言葉カード</figcaption></figure>
+        <figure style="--ar:1.016"><img src="assets/img/work-rin.webp" alt="青い墨で書いた「凛」" loading="lazy"><figcaption>色の墨で書いた「凛」</figcaption></figure>
+        <figure style="--ar:0.903"><img src="assets/img/work-saku.webp" alt="立体の花をあしらった「咲」" loading="lazy"><figcaption>花をあしらった「咲」</figcaption></figure>
+        <figure style="--ar:0.972"><img src="assets/img/work-soshiji.webp" alt="赤い地に金色で書いた創作文字「そしじ」" loading="lazy"><figcaption>創作文字「そしじ」</figcaption></figure>
+        <figure style="--ar:0.803"><img src="assets/img/himeji-busho.webp" srcset="assets/img/himeji-busho-640.webp 640w, assets/img/himeji-busho.webp 964w" sizes="(max-width: 760px) 92vw, 46vw" alt="「池田輝政」「織田信長」「黒田官兵衛」と書いた大きな書" loading="lazy"><figcaption>イベントでの大きな書</figcaption></figure>
+        <figure style="--ar:0.729"><img src="assets/img/seizan-shimomura.webp" alt="赤い家紋の上に「聖山城」「篳篥山城」「堅木城」と書いた御城印" loading="lazy"><figcaption>3つの城の名を書いた御城印</figcaption></figure>
+        <figure style="--ar:0.796"><img src="assets/img/work-hana2.webp" alt="キャンバスに勢いよく書いた「華」" loading="lazy"><figcaption>キャンバスに書いた「華」</figcaption></figure>
+        <figure style="--ar:1.480"><img src="assets/img/work-hitotsu.webp" srcset="assets/img/work-hitotsu-640.webp 640w, assets/img/work-hitotsu.webp 1200w" sizes="(max-width: 760px) 92vw, 46vw" alt="詩「ひとつのことば」を小さな筆文字で書いた作品" loading="lazy"><figcaption>詩「ひとつのことば」</figcaption></figure>
+        <figure style="--ar:0.951"><img src="assets/img/work-hannya.webp" alt="紺色の紙に一字ずつ書いて額に入れた般若心経" loading="lazy"><figcaption>般若心経</figcaption></figure>
+      </div>
+      </details>
+      <p class="center" style="margin-top:28px"><a class="btn btn-ghost btn-sm" href="https://www.instagram.com/keisyu.eisuian" target="_blank" rel="noopener"><span class="arrow">Instagramで作品を見る</span></a></p>
+    </div>
+  </section>
+
+  <!-- 素材 -->
+  <section class="section">
+    <div class="wrap split">
+      <figure class="wide reveal"><img src="assets/img/work-en.webp" srcset="assets/img/work-en-640.webp 640w, assets/img/work-en.webp 1095w" sizes="(max-width: 760px) 92vw, 46vw" alt="金色の額に入れた「感謝」と、ハートの額に入れた「縁」" loading="lazy"></figure>
+      <div class="reveal">
+        <span class="eyebrow">素材</span>
+        <h2 class="h-sec">紙と墨から、<br>暮らしの道具まで。</h2>
+        <p>伝統的な紙と墨はもちろん、木・ガラス・プラスチックにも書きます。カラー筆ペン、アクリル絵の具、金や銀の墨も使って、贈りものやインテリアにもなる作品をお作りします。</p>
+        <div class="materials" style="justify-content:flex-start">
+          <span>和紙・色紙</span><span>木</span><span>ガラス</span><span>プラスチック</span><span>金銀の墨</span><span>カラー筆ペン</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 贈りもの -->
+  <section class="section bg-washi2" id="gift">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">贈りもの</span>
+        <h2 class="h-sec">節目の日に、<br class="sp-only"><em>ずっと残る</em>贈りものを</h2>
+      </div>
+      <div class="gifts reveal">
+        <div><b>長寿のお祝い</b><p>還暦・古希・喜寿・米寿に、「感謝」の書を。</p></div>
+        <div><b>新築のお祝い</b><p>新しい住まいに、表札や「和」の一文字を。</p></div>
+        <div><b>開店・開業のお祝い</b><p>看板や「笑門来福」で、門出を華やかに。</p></div>
+        <div><b>海外の方へ</b><p>言葉の意味を英語で添えて。海外への送料は実費です。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お約束 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="eyebrow">お約束</span>
+        <h2 class="h-sec">一枚を書く前に、<br class="sp-only">書いたあとに</h2>
+      </div>
+      <figure class="jiten reveal"><img src="assets/img/jiten.webp" srcset="assets/img/jiten-640.webp 640w, assets/img/jiten.webp 1000w" sizes="(max-width: 760px) 92vw, 46vw" alt="机に並べた「聖山城」の御城印と、「聖」の字のページを開いた書道字典" loading="lazy"><figcaption>御城印は、1枚ずつすべて手書き。そばには「聖」のページを開いた書道字典</figcaption></figure>
+      <div class="promise" style="margin-top:28px">
+        <div class="reveal"><h3>想いを伺ってから</h3><p>贈る相手のこと、お店への想い。まずはお話を聞かせてください。</p></div>
+        <div class="reveal"><h3>下書きを見てから清書</h3><p>清書の前に下書きをお見せします。お名前の字体や表記も、一字ずつ確かめます。</p></div>
+        <div class="reveal"><h3>この世に一枚だけ</h3><p>複製ではなく、筆で書いた原作です。落款（らっかん）を押し、作品証明書をおつけします。</p></div>
+        <div class="reveal"><h3>やさしく包んでお届け</h3><p>緩衝材でしっかり包んでお届けします。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流れ -->
+  <section class="section bg-washi2" id="flow">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">ご依頼の流れ</span>
+        <h2 class="h-sec">お手元に届くまで</h2>
+        <ol class="flow" style="margin-top:32px">
+          <li><h4>LINEでご相談</h4><p>友だち追加して、下の例のように送ってください。言葉が決まっていなくても大丈夫です。</p></li>
+          <li><h4>内容とお見積り</h4><p>書く文字・大きさ・飾る場所・ご予算を伺い、お見積りをお出しします。</p></li>
+          <li><h4>下書きのご確認</h4><p>オーダー制作は、清書の前に下書きをお見せします。</p></li>
+          <li><h4>清書・お届け</h4><p>一枚ずつ書き上げ、丁寧に包んでお送りします。</p></li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <div class="hear">
+          <h4>お届けとお支払い</h4>
+          <dl class="guide">
+            <div><dt>送料</dt><dd>国内は、表示価格に含まれています</dd></div>
+            <div><dt>お届け</dt><dd>ご注文から2週間以内に発送します。表札は10日ほど、看板などはLINEで日にちをご案内します</dd></div>
+            <div><dt>お支払い</dt><dd>銀行振込です。ご注文から3日以内にお願いします。振込先は、LINEでお伝えします。振込手数料は、お客さまのご負担となります</dd></div>
+            <div><dt>飾り方</dt><dd>直射日光と湿気を避けると、墨の美しさが長く続きます</dd></div>
+          </dl>
+        </div>
+        <div class="msg-box" id="ask" style="margin-top:22px;scroll-margin-top:96px">
+          <h3>相談だけのときに送る文</h3>
+          <p class="bubble">はじめまして。書の相談です。<br>書いてほしい言葉・お名前：<br>作りたいもの（言葉の書・表札・看板など）：<br>大きさ・飾る場所：<br>届けてほしい日：<br>ご予算：<br>のし・ギフト包装300円（いる・いらない）：</p>
+          <ol class="line-steps">
+            <li><b>すぐ下の緑のボタンを押す</b><span>送る文がコピーされて、LINEが開きます</span></li>
+            <li><b>トークに貼り付ける</b><span>文字を打つところを長押しして「ペースト（貼り付け）」</span></li>
+            <li><b>空いているところを書く</b><span>言葉、大きさ、届けてほしい日など。<span class="nb">わかるところだけで</span>大丈夫です</span></li>
+            <li><b>送信する</b><span>講師からお返事します</span></li>
+          </ol>
+          <div class="row">
+            <a class="btn btn-line" data-copy-open href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">文をコピーしてLINEを開く</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy>コピーだけする</button>
+          </div>
+          <p class="done" role="status" aria-live="polite">決まっていないところは、空けたままで大丈夫です。</p>
+        </div>
+        <div style="margin-top:26px;text-align:center">
+          <a class="btn btn-line btn-lg" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8.1-6C21.5 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINEで相談する</a>
+          <p class="note" style="margin-top:14px"><a href="shop/guide/index.html">飾り方・お手入れなどのご利用ガイド</a>　<a href="shop/legal/index.html">特定商取引法に基づく表記</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="center reveal">
+        <span class="eyebrow">ご質問</span>
+        <h2 class="h-sec">よくあるご質問</h2>
+      </div>
+      <div class="faq reveal" style="margin-top:20px">
+        <details><summary>どんな言葉を書けばいいか迷っています。</summary><div class="a"><p>贈る相手や場面を教えてください。前向きになれる言葉、心を支える言葉など、一緒に考えます。</p></div></details>
+        <details><summary>看板の料金はどれくらいですか？</summary><div class="a"><p>大きさ・文字数・素材によって大きく変わるため、応相談とさせていただいています。ご予算をお伝えいただければ、その範囲でできるご提案をします。</p></div></details>
+        <details><summary>額に入れてもらうことはできますか？</summary><div class="a"><p>はい。ご希望のご予算を伺い、表具店と相談して額装・軸装をご用意します。</p></div></details>
+        <details><summary>遠方でも依頼できますか？</summary><div class="a"><p>はい。LINEでやりとりし、完成した作品は発送でお届けします。国内の送料は表示価格に含まれています。海外への発送は、送料を実費でご負担いただきます。</p></div></details>
+        <details><summary>返品や交換はできますか？</summary><div class="a"><p>一点ずつお書きするため、お客さまのご都合による返品・交換はお受けしていません。破損や書き間違いがあった場合は、到着後7日以内にLINEでご連絡ください。送料はこちらで負担し、書き直してお届けします。</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap-narrow">
+      <span class="eyebrow" style="color:#fff">お問い合わせ</span>
+      <h2>書いてほしい言葉が、<br>まだ決まっていなくても。</h2>
+      <p>贈る相手や、飾る場所のことから聞かせてください。<br>ご相談・お見積りは、LINEで無料です。</p>
+      <div class="btns">
+        <a class="btn btn-line btn-lg" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINEで依頼・見積り</a>
+        <a class="btn btn-light btn-lg" href="https://www.instagram.com/keisyu.eisuian" target="_blank" rel="noopener">作品のInstagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="fixed-cta">
+  <a class="btn btn-line" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINEで依頼・見積り</a>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="seal">清楓</span><span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"></span></a>
+        <p style="margin-top:18px">講師　牛谷 日出心（うしたに ひでこ）<br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
+      </div>
+      <div>
+        <h4>メニュー</h4>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="lesson.html">教室・料金</a></li>
+          <li><a href="himeji.html">姫路教室</a></li>
+          <li><a href="meimei.html">命名書</a></li>
+          <li><a href="works.html">書を贈る・飾る</a></li>
+          <li><a href="profile.html">講師紹介</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>お問い合わせ</h4>
+        <ul>
+          <li><a href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINE（お問い合わせ・ご予約）</a></li>
+          <li><a href="https://www.instagram.com/sayakaclass0506" target="_blank" rel="noopener">Instagram 教室 @sayakaclass0506</a></li>
+          <li><a href="https://www.instagram.com/keisyu.eisuian" target="_blank" rel="noopener">Instagram 作品 @keisyu.eisuian</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="footer-lang" aria-label="Language"><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></nav>
+    <div class="copy">© <span data-year>2026</span> 清楓習字教室　<a href="privacy.html">アクセス解析について</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/phrase.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/zip.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script>
+// 言葉と大きさを選ぶ → 見本とLINEの文を作る
+(function () {
+  var box = document.getElementById('pick'), ink = box.querySelector('[data-ink]'), own = document.getElementById('own-word');
+  var line = box.querySelector('[data-line]'), words = document.querySelectorAll('[data-word]'), word = '感謝';
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function half(s) { return s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[－ー]/g, '-'); }
+  // お届け先の入れ忘れを調べて、足りないところを並べる。押すと、その欄へ移る
+  var MUST = [['to-name', '受け取る方'], ['to-zip', '郵便番号'], ['to-addr', 'ご住所'], ['to-tel', '電話番号']], before;
+  var WRONG = { 'to-zip': '数字7けたで入れてください', 'to-tel': '数字で入れてください（市外局番から）' };
+  function ok(id) { return !!v(id) && document.getElementById(id).checkValidity(); }
+  function jump(id) {
+    var el = document.getElementById(id);
+    el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.focus({ preventScroll: true });
+  }
+  function hints() {
+    Object.keys(WRONG).forEach(function (id) { box.querySelector('[data-hint=' + id + ']').textContent = v(id) && !ok(id) && document.activeElement.id !== id ? WRONG[id] : ''; });
+  }
+  function missing() { return MUST.filter(function (m) { return !ok(m[0]); }); }
+  function check() {
+    var m = missing(), key = m.join();
+    MUST.forEach(function (x) { var y = ok(x[0]), l = box.querySelector('label[for=' + x[0] + ']'); l.classList.toggle('ok', y); l.lastChild.textContent = y ? '✓ 済み' : '必須'; });
+    hints();
+    if (key === before) return; before = key;
+    box.querySelector('[data-left]').classList.toggle('done', !m.length);
+    box.querySelector('[data-left-text]').textContent = m.length ? 'お届け先が、あと' + m.length + 'つです' : '✓ お届け先が全部入りました';
+    var list = box.querySelector('[data-left-list]'); list.textContent = '';
+    m.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.addEventListener('click', function () { jump(x[0]); }); list.appendChild(b); });
+  }
+  line.addEventListener('click', function (e) { var m = missing(); if (m.length) { e.preventDefault(); e.stopPropagation(); jump(m[0][0]); } }); // 足りないときは、LINEを開かずに欄へ移る
+  function text() {
+    check();
+    box.querySelector('.line-steps').classList.remove('copied');
+    line.textContent = '「' + word + '」をLINEでお願いする';
+    line.dataset.lineText = 'はじめまして。書をお願いしたいです。\n書いてほしい言葉：' + word + '\n大きさ：' + box.querySelector('[name=sz]:checked').value + '\n飾る場所・贈る相手：\n届けてほしい日：\nのし・ギフト包装300円（いる・いらない）：\n\n【お届け先】\n受け取る方：' + v('to-name') + '\n郵便番号：' + half(v('to-zip')) + '\nご住所：' + v('to-addr') + '\n電話番号：' + half(v('to-tel'));
+  }
+  function set(w) {
+    word = w; var n = Array.from(w).length;
+    ink.style.setProperty('--fs', n < 3 ? 7 : n === 3 ? 5.6 : n === 4 ? 4.3 : n === 5 ? 3.5 : n === 6 ? 2.9 : 2.2);
+    ink.setAttribute('aria-label', '「' + w + '」の見本');
+    window.sayakaInk(ink, w);
+    words.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.word === w)); });
+    text();
+  }
+  words.forEach(function (b) {
+    b.addEventListener('click', function () {
+      own.value = ''; set(b.dataset.word);
+      box.scrollIntoView({ block: innerWidth < 761 ? 'start' : 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      if (window.sayakaTrack) window.sayakaTrack('word_pick', { word: b.dataset.word });
+    });
+  });
+  function go() { var v = own.value.replace(/\s/g, ''); if (v) set(v); else own.focus(); }
+  box.querySelector('[data-write]').addEventListener('click', go);
+  own.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); own.blur(); go(); } });
+  box.addEventListener('change', function (e) { if (e.target.name === 'sz') text(); });
+  window.sayakaZip.bind(document.getElementById('to-zip'), document.getElementById('to-addr'), box.querySelector('[data-addr-note]'), true);
+  box.querySelector('.addr').addEventListener('input', text);
+  box.querySelector('.addr').addEventListener('focusout', function () { setTimeout(hints, 0); });
+  set(word);
+  var hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(function () { return { w: word, o: own.value, s: box.querySelector('[name=sz]:checked').id }; });
+  if (hot && hot.ready) hot.ready(function (d) { if (d && d.w) { own.value = d.o || ''; document.getElementById(d.s).checked = true; set(d.w); } });
+})();
+</script>
+</body>
+</html>

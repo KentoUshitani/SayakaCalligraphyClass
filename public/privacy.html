@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アクセス解析について｜清楓習字教室</title>
+<link rel="canonical" href="https://sayaka-calligraphy-class.com/privacy.html">
+<meta name="description" content="清楓習字教室のホームページで使っているアクセス解析についてのご案内です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .pf-hero { padding: 60px 0 100px; }
+  .pf-hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; }
+  .pf-hero img { border-radius: 18px; aspect-ratio: 4/5; object-fit: cover; box-shadow: var(--shadow); }
+  .pf-hero .name { font-family: var(--serif); font-size: clamp(36px, 5vw, 54px); letter-spacing: .24em; line-height: 1.3; }
+  .pf-hero .kana { font-size: 16px; letter-spacing: .3em; color: var(--usuzumi); margin: 8px 0 24px; }
+  .creds { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .creds li { background: #fff; border-radius: 10px; padding: 14px 16px; font-size: 17px; box-shadow: inset 0 0 0 1px var(--kinari); }
+  .creds li b { display: block; font-family: var(--serif); font-size: 20px; color: var(--shu); font-weight: 600; }
+  @media (max-width: 860px) { .pf-hero .wrap { grid-template-columns: 1fr; gap: 40px; } }
+
+  .story { position: relative; }
+  .story .chapter { display: grid; grid-template-columns: 160px 1fr; gap: 40px; padding: 44px 0; border-top: 1px solid var(--kinari); }
+  .story .chapter:last-child { border-bottom: 1px solid var(--kinari); }
+  .story .when { font-family: var(--serif); color: var(--shu); font-size: 17px; letter-spacing: .15em; }
+  .story .when span { display: block; font-size: 30px; letter-spacing: .04em; white-space: nowrap; line-height: 1.2; color: var(--sumi); }
+  .story h3 { font-size: 24px; margin-bottom: 12px; }
+  .story p { color: var(--sumi-soft); }
+  @media (max-width: 640px) { .story .chapter { grid-template-columns: 1fr; gap: 10px; } }
+
+  .name-origin { display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: center; }
+  .name-origin .big { display: flex; gap: 18px; }
+  .name-origin .big div { writing-mode: vertical-rl; font-family: var(--serif); font-size: 96px; line-height: 1; }
+  .name-origin .big div:first-child { color: var(--shu); }
+  .name-origin .big small { font-size: 18px; letter-spacing: .3em; margin-top: 16px; color: var(--sumi-soft); }
+  @media (max-width: 640px) { .name-origin { grid-template-columns: 1fr; gap: 32px; } .name-origin .big { justify-content: center; } .name-origin .big div { font-size: 72px; } }
+
+  .quote { font-family: var(--serif); font-size: clamp(22px, 3.2vw, 32px); line-height: 2; letter-spacing: .12em; text-align: center; }
+  .quote em { font-style: normal; color: var(--shu); }
+
+  .words { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; margin-top: 44px; }
+  .words h3 { font-size: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--kinari); margin: 0 0 28px; }
+  .words blockquote { margin: 0 0 10px; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 27px); line-height: 1.7; letter-spacing: .03em; color: var(--shu); }
+  .words p { margin: 0 0 36px; color: var(--sumi-soft); }
+  .words p:last-child { margin-bottom: 0; }
+  @media (max-width: 760px) { .words { grid-template-columns: 1fr; gap: 56px; margin-top: 32px; } }
+  .oya { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 72px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--kinari); }
+  .oya h3 { font-size: 20px; margin: 0 0 14px; }
+  .oya p { margin: 0; color: var(--sumi-soft); }
+  .oya blockquote { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 27px); line-height: 1.7; letter-spacing: .03em; color: var(--shu); }
+  @media (max-width: 760px) { .oya { grid-template-columns: 1fr; } }
+  .habits { margin: 32px 0 0; }
+  .habits div { padding: 20px 0; border-top: 1px solid var(--kinari); }
+  .habits dt { font-family: var(--serif); font-size: 21px; font-weight: 600; margin-bottom: 6px; }
+  .habits dd { margin: 0; color: var(--sumi-soft); }
+  .qa { margin: 32px 0 0; }
+  .qa div { display: grid; grid-template-columns: 220px 1fr; gap: 8px 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--kinari); }
+  .qa dt { font-size: 17px; color: var(--sumi-soft); }
+  .qa dd { margin: 0; font-family: var(--serif); font-size: 21px; }
+  .qa dd.ji { font-size: 64px; line-height: 1.2; color: var(--shu); }
+  @media (max-width: 640px) { .qa div { grid-template-columns: 1fr; } }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="index.html" aria-label="清楓習字教室 ホーム">
+      <span class="seal">清楓</span>
+      <span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"><small>SAYAKA CALLIGRAPHY</small></span>
+    </a>
+    <button class="menu-btn" aria-label="メニュー" aria-expanded="false"><span></span></button>
+    <nav class="gnav" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="lesson.html">教室・料金</a>
+      <a href="himeji.html">姫路教室</a>
+      <a href="meimei.html">命名書</a>
+      <a href="works.html">書を贈る・飾る</a>
+      <a href="profile.html">講師紹介</a>
+      <a class="btn btn-line btn-sm" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINEで相談する</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap crumb"><a href="index.html">ホーム</a> ／ アクセス解析について</div>
+  <section class="section" style="padding-top:24px">
+    <div class="wrap-narrow">
+      <h1 class="h-sec">アクセス解析について</h1>
+      <p>このホームページでは、どのページが読まれているかを知り、より見やすくするために、Googleアナリティクスを使っています。</p>
+      <h2 style="font-size:22px;margin:32px 0 10px">送られる情報</h2>
+      <p>見たページ、見た日時、おおよその地域、お使いの端末やブラウザの種類、LINEなどのボタンを押したことが、Cookieを使ってGoogleに送られます。お名前・生年月日・ご住所・言葉など、入力された内容は送っていません。</p>
+      <h2 style="font-size:22px;margin:32px 0 10px">お名前・ご住所・電話番号について</h2>
+      <p>命名書や作品のご注文で入力されたお届け先は、入力しただけではどこにも送られません。LINEで送っていただいたお届け先は、作品の発送とご連絡のためだけに使います。</p>
+      <h2 style="font-size:22px;margin:32px 0 10px">止めたいとき</h2>
+      <p>ブラウザの設定でCookieを無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Googleのオプトアウト アドオン</a>を入れると、情報は送られなくなります。</p>
+      <p>くわしくは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使い方</a>をご覧ください。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="seal">清楓</span><span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"></span></a>
+        <p style="margin-top:18px">講師　牛谷 日出心（うしたに ひでこ）<br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
+      </div>
+      <div>
+        <h4>メニュー</h4>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="lesson.html">教室・料金</a></li>
+          <li><a href="himeji.html">姫路教室</a></li>
+          <li><a href="meimei.html">命名書</a></li>
+          <li><a href="works.html">書を贈る・飾る</a></li>
+          <li><a href="profile.html">講師紹介</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>お問い合わせ</h4>
+        <ul>
+          <li><a href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINE（お問い合わせ・ご予約）</a></li>
+          <li><a href="https://www.instagram.com/sayakaclass0506" target="_blank" rel="noopener">Instagram 教室 @sayakaclass0506</a></li>
+          <li><a href="https://www.instagram.com/keisyu.eisuian" target="_blank" rel="noopener">Instagram 作品 @keisyu.eisuian</a></li>
+        </ul>
+      </div>
+    </div>
+    <nav class="footer-lang" aria-label="Language"><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></nav>
+    <div class="copy">© <span data-year>2026</span> 清楓習字教室　<a href="privacy.html">アクセス解析について</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/phrase.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/analytics.js"></script>
+</body>
+</html>
