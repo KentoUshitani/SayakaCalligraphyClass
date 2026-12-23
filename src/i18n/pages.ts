@@ -41,7 +41,7 @@ export const pages: Record<PageLang, PageText> = {
   en: {
     htmlLang: 'en',
     fonts: 'family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700',
-    title: 'Sayaka Calligraphy Class | Japanese Calligraphy Lessons in Himeji & Shiso, Hyogo',
+    title: 'Sayaka Calligraphy Class | Japanese Calligraphy Lessons in Himeji, Shiso & Online',
     description:
       'Japanese calligraphy lessons for children and adults at 11 classrooms in Hyogo and online, taught by Hideko Ushitani, 8th dan with 30 years of experience. Trial lessons from ¥1,000. Hand-brushed name certificates and artwork to order.',
     school: 'Sayaka Calligraphy Class',
@@ -218,7 +218,7 @@ export const pages: Record<PageLang, PageText> = {
   zh: {
     htmlLang: 'zh-Hans',
     fonts: 'family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700',
-    title: '清枫书法教室｜日本兵库县姬路・宍粟的书法课，命名书与手写作品',
+    title: '清枫书法教室｜日本兵库县姬路・宍粟及线上书法课，命名书与手写作品',
     description: '日本兵库县内11个教室及线上课程，儿童到成人均可学习。讲师牛谷日出心为日本习字八段，教龄30年。体验课儿童1,000日元、成人1,500日元。另承接命名书、门牌等手写作品。',
     school: '清枫书法教室',
     skip: '跳至正文',
@@ -394,7 +394,7 @@ export const pages: Record<PageLang, PageText> = {
   ko: {
     htmlLang: 'ko',
     fonts: 'family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700',
-    title: '사야카 서예교실 | 일본 효고현 히메지・시소의 서예 수업, 명명서와 붓글씨 작품',
+    title: '사야카 서예교실 | 일본 효고현 히메지・시소・온라인 서예 수업, 명명서와 붓글씨 작품',
     description: '일본 효고현 내 11개 교실과 온라인에서 어린이부터 성인까지 배울 수 있는 서예교실입니다. 지도 경력 30년, 일본습자 8단 강사 우시타니 히데코. 체험 수업은 어린이 1,000엔, 성인 1,500엔. 명명서와 문패 등 붓글씨도 주문받습니다.',
     school: '사야카 서예교실',
     skip: '본문으로 이동',
