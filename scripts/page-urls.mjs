@@ -1,10 +1,17 @@
 // ビルドの最後に dist/ のHTMLを整える。public/ の元ファイルは変えない。
 //  1. ページのリンクと canonical を、転送なしで開くURLにそろえる（lesson.html → /lesson）
-//  2. sitemap.xml と robots.txt を作る（noindex のページは載せない）
+//  2. タブのアイコン（落款）を全ページに入れる
+//  3. sitemap.xml と robots.txt を作る（noindex のページは載せない）
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const toUrl = (pathname) => pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+
+const ICONS = [
+  '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">',
+  '<link rel="icon" type="image/png" href="/icon-rakkan-192.png" sizes="192x192">',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+].join('\n');
 
 export default function pageUrls(site) {
   const absolute = new RegExp(`${site.replace(/[.]/g, '\\.')}(/[\\w/-]*\\.html)`, 'g');
@@ -26,7 +33,9 @@ export default function pageUrls(site) {
               if (!url.pathname.endsWith('.html')) return all;
               return before + toUrl(url.pathname) + url.search + url.hash + after;
             })
-            .replace(absolute, (_, pathname) => site + toUrl(pathname));
+            .replace(absolute, (_, pathname) => site + toUrl(pathname))
+            .replace(/<link\b[^>]*\brel="(?:shortcut )?(?:icon|apple-touch-icon)"[^>]*>\s*/g, '')
+            .replace('</head>', `${ICONS}\n</head>`);
 
           if (html !== source) await writeFile(root + file, html);
           if (file !== '404.html' && !/<meta[^>]+noindex/i.test(html)) listed.push(site + toUrl(`/${file}`));
