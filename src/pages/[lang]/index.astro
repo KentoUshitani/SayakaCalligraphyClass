@@ -172,12 +172,12 @@ const nav = [
         <div class="wrap about">
           <figure class="reveal">
             <img src="/assets/img/instructor-face.webp" alt={t.about.alt} loading="lazy" />
-            <figcaption><b>{t.about.name}</b>{t.about.cred}</figcaption>
+            <figcaption><b set:html={t.about.name} />{t.about.cred}</figcaption>
           </figure>
           <div class="reveal">
             <span class="eyebrow">{t.about.eyebrow}</span>
             <h2 class="h-sec" set:html={t.about.h} />
-            {t.about.ps.map((p) => <p>{p}</p>)}
+            {t.about.ps.map((p) => <p set:html={p} />)}
             <p class="quote">{t.about.quote}</p>
             {t.about.after.map((p) => <p>{p}</p>)}
           </div>

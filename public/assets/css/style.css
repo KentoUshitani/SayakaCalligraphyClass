@@ -602,6 +602,10 @@ h1, h2, h3, h4 { word-break: auto-phrase; text-wrap: balance; }
 .fude { display: inline-block; height: auto; vertical-align: middle; }
 .brand-name .fude { display: block; width: auto; height: 29px; margin-bottom: 3px; }
 .site-footer .brand-name .fude { height: 32px; margin: 0; filter: brightness(0) invert(1); }
+/* 文章や写真のそばに置いても、写真用の img 指定（幅・角丸・影）を受けないようにする */
+img.fude.fude-name { width: auto; max-width: none; height: 1.45em; aspect-ratio: auto; margin: -.2em .25em 0; border-radius: 0; box-shadow: none; }
+img.fude.fude-name-lg { height: 46px; margin: 0 0 8px; }
+.site-footer .fude-name { filter: brightness(0) invert(1); opacity: .9; }
 .sign b .fude { width: auto; height: 38px; margin: 0 0 4px; }
 .signature { text-align: right; margin-top: 32px; line-height: 1; }
 .signature .s1 { width: auto; height: 26px; } .signature .s2 { width: auto; height: 24px; margin-left: 14px; } .signature .s3 { width: auto; height: 54px; margin-top: 16px; }

@@ -37,6 +37,9 @@ const HAGA = '兵庫県宍粟市波賀町皆木443-1';
 const YAMAZAKI = '兵庫県宍粟市山崎町青木717';
 const HIMEJI = '兵庫県姫路市岡田333-1';
 
+// 講師名は直筆の画像で見せる（title・description・alt は文字のまま）
+const NAME = '<img class="fude fude-name" src="/assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">';
+
 export const pages: Record<PageLang, PageText> = {
   en: {
     htmlLang: 'en',
@@ -244,7 +247,7 @@ export const pages: Record<PageLang, PageText> = {
       eyebrow: '讲师介绍',
       h: '我曾是一个<br><em>字迹潦草的孩子。</em>',
       ps: [
-        '您好，我是清枫（Sayaka）书法教室的牛谷日出心。',
+        `您好，我是清枫（Sayaka）书法教室的${NAME}。`,
         '上小学时，我的成绩单上写着“字迹潦草”。看到写字好看的同学，我十分羡慕，便请父母让我从四年级开始学习书法。',
       ],
       quote: '“写得真认真，真漂亮。”',
@@ -252,7 +255,7 @@ export const pages: Record<PageLang, PageText> = {
         '这句话让我非常高兴，从此连平时的练习本也认真书写。不知不觉间，性格也变得开朗了。',
         '如今我已任教30年，当年的那份喜悦，依然是我教学的起点。看学员的字时，我会先找出优点并告诉对方，然后再谈需要改进的地方。',
       ],
-      name: '牛谷 日出心',
+      name: NAME,
       cred: '日本习字教育财团八段，持有教授资格。以书法家身份创作时，使用“永翠庵 桂秀”之名。',
       alt: '讲师牛谷日出心',
     },
@@ -382,7 +385,7 @@ export const pages: Record<PageLang, PageText> = {
     },
     cta: { h: '“只是想问一下”<br>也欢迎联系。', text: '体验课、教室参观和书法定制，都可以通过LINE咨询。' },
     footer: {
-      teacher: '讲师：牛谷 日出心<br>日本习字教育财团八段，持有教授资格<br>兵库县姬路市、宍粟市等11个教室／线上',
+      teacher: `讲师：${NAME}<br>日本习字教育财团八段，持有教授资格<br>兵库县姬路市、宍粟市等11个教室／线上`,
       contact: '联系方式',
       lineLabel: 'LINE（咨询与预约）',
       instaClass: 'Instagram 教室 @sayakaclass0506',
