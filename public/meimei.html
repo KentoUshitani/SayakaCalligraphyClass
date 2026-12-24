@@ -111,6 +111,7 @@
   .paper .mid { display: flex; flex-direction: row; align-items: center; justify-content: center; flex: 1; min-width: 0; }
   .paper .nm { font-size: calc(var(--fs, 60) * 1px); line-height: 1.12; }
   .paper .nm.ink { writing-mode: horizontal-tb; }
+  .paper .mid { align-items: center; justify-content: center; }
   .paper .kn { flex: none; width: 1.5em; line-height: 1.5; white-space: nowrap; font-size: 13px; letter-spacing: .15em; color: var(--sumi-soft); writing-mode: vertical-rl; order: -1; margin-right: 4px; }
   .paper .side { flex: none; display: flex; flex-direction: row-reverse; align-items: flex-start; font-size: 13px; letter-spacing: .08em; color: var(--sumi-soft); }
   .paper .side > span { flex: none; display: block; width: 1.65em; line-height: 1.65; white-space: nowrap; writing-mode: vertical-rl; }
@@ -149,7 +150,8 @@
 
   .delivery { margin: 44px 0 0; border-top: 1px solid var(--kinari); }
   .delivery > div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--kinari); font-size: 17px; }
-  .delivery dt { color: var(--sumi-soft); font-size: 17px; }
+  .delivery dt { color: var(--sumi-soft); font-size: 17px; white-space: nowrap; }
+  @media (max-width: 640px) { .delivery > div { grid-template-columns: 1fr; gap: 4px; } .delivery dt { color: var(--sumi); font-weight: 700; } }
   .delivery dd { margin: 0; }
 
   .samples { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -310,7 +312,7 @@
         <fieldset class="step">
           <legend><span class="no">4</span>見本を見て確かめる</legend>
           <div class="confirm">
-            <p class="warn">ご入力いただいた内容が、<strong>そのまま清書の最終内容</strong>となります。お支払い後の書き直し・修正はお受けしておりませんので、お名前の漢字・ふりがな・生年月日・お届け先などを、いま一度お確かめください。</p>
+            <p class="warn" data-lines>ご入力いただいた内容が、<br class="sp-only"><strong>そのまま清書されます。</strong><br class="sp-only">お支払い後の書き直しは、<br class="sp-only">お受けしておりません。<br class="sp-only">お名前やお届け先などを、<br class="sp-only">いま一度お確かめください。</p>
             <p class="safe"><b>届いた命名書に、破損や書き間違いがあったとき</b>到着後7日以内にLINEでご連絡ください。送料はこちらで負担し、書き直してお届けします。</p>
             <label class="check">
               <input type="checkbox" name="agree" required>
@@ -345,9 +347,9 @@
         <p class="note">ご注文はLINEで承ります。このページで入力しただけでは、まだ注文になりません。振込先は、LINEのお返事でお伝えします。</p>
 
         <dl class="delivery">
-          <div><dt>納期の目安</dt><dd>ご注文から2週間以内に発送します。お日にちが決まっている場合は、ご注文前に<a href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINE</a>でご相談ください。</dd></div>
-          <div><dt>送料</dt><dd>全国無料（価格に含まれています）。海外への発送は、送料を実費でご負担いただきます。LINEでご相談ください。</dd></div>
-          <div><dt>お支払い</dt><dd>銀行振込です。ご注文から3日以内にお願いします。振込先は、LINEでお伝えします。振込手数料は、お客さまのご負担となります。</dd></div>
+          <div><dt>納期</dt><dd data-lines>ご注文から2週間以内に発送します。<br class="sp-only">お届け日が決まっている場合は、<br class="sp-only">ご注文の前に<a href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINE</a>でご相談ください。</dd></div>
+          <div><dt>送料</dt><dd data-lines>国内の送料は、価格に含まれています。<br class="sp-only">海外へ送る場合は、送料は実費です。<br class="sp-only">LINEでご相談ください。</dd></div>
+          <div><dt>お支払い</dt><dd data-lines>銀行振込です。<br class="sp-only">ご注文から3日以内にお振り込みください。<br class="sp-only">振込先は、LINEでお伝えします。<br class="sp-only">振込手数料は、お客さまのご負担です。</dd></div>
         </dl>
       </form>
 
@@ -384,12 +386,12 @@
         <h2 class="h-sec">命名書のよくあるご質問</h2>
       </div>
       <div class="faq reveal" style="margin-top:20px">
-        <details><summary>ご注文後に内容を直していただけますか？</summary><div class="a"><p>ご入力いただいた内容が、そのまま清書の最終内容となります。お支払い後の書き直し・修正はお受けしておりませんので、ご注文前にお名前の漢字・ふりがな・生年月日などをよくお確かめください。ご入力内容の誤りによる書き直しは、新たなご注文として承ります。</p></div></details>
+        <details><summary>ご注文後に内容を直していただけますか？</summary><div class="a"><p data-lines>入力どおり清書します。<br class="sp-only">支払い後は直せません。<br class="sp-only">注文前にご確認ください。</p></div></details>
         <details><summary>届いた命名書に、書き間違いや破損があったら？</summary><div class="a"><p>破損や、こちらの書き間違いがあった場合は、到着後7日以内にLINEでご連絡ください。送料はこちらで負担し、書き直してお届けします。</p></div></details>
         <details><summary>書いてもらう前に確認できますか？</summary><div class="a"><p>命名書は、ご入力いただいた内容をもとにそのまま清書いたします。書体の雰囲気などのご希望は、ご要望欄にお書き添えください。ご注文前にご相談されたいことがあれば、LINEでお気軽にお声がけください。</p></div></details>
         <details><summary>お<ruby>七夜<rt>しちや</rt></ruby>や出産祝いに間に合いますか？</summary><div class="a"><p>ご注文から2週間以内に発送します。お日にちが決まっている場合は、ご注文前にLINEでご希望の日をお知らせください。間に合うかどうかをお伝えします。</p></div></details>
         <details><summary>ギフトとして直接送れますか？</summary><div class="a"><p>はい。ご注文の「お届け先」に、贈り先のご住所を入れてください。のし・ギフト包装は、300円でおつけします。</p></div></details>
-        <details><summary>体重や身長も書いてもらえますか？</summary><div class="a"><p>はい。出生時の体重（g）と身長（cm）をご入力いただくと、生年月日と並べてお書きします。空欄の場合は書きません。</p></div></details>
+        <details><summary>体重や身長も書いてもらえますか？</summary><div class="a"><p data-lines>体重と身長を入れると、<br class="sp-only">生年月日と並べて書きます。<br class="sp-only"><span class="nb">空欄の場合は書きません。</span></p></div></details>
       </div>
     </div>
   </section>
@@ -405,7 +407,7 @@
     <div class="cols">
       <div>
         <a class="brand" href="index.html"><span class="seal">清楓</span><span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"></span></a>
-        <p style="margin-top:18px">講師　<img class="fude fude-name" src="assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">（うしたに ひでこ）<br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
+        <p style="margin-top:18px"><span class="foot-name">講師　<img class="fude fude-name" src="assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">（うしたに ひでこ）</span><br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
       </div>
       <div>
         <h4>メニュー</h4>
@@ -507,7 +509,9 @@
     if (nm !== shown) { // 名前が変わったときだけ書き直す
       shown = nm; window.sayakaInk($('[data-pv=name]'), nm);
       $('[data-pv=name]').style.setProperty('--fs', Math.min(60, 200 / Array.from(nm).length));
+      window.sayakaFitInk($('[data-pv=name]'), $('[data-pv=name]').closest('.paper'));
       window.sayakaInk(mini, nm); mini.style.setProperty('--fs', Math.min(40, 112 / Array.from(nm).length));
+      window.sayakaFitInk(mini, mini.closest('.paper'));
     }
     document.querySelectorAll('.paper').forEach(function (p) { p.dataset.style = st; }); mini.classList.toggle('ph', !f.name.value.trim()); $('[data-pv-style]').textContent = labels[st] || '命名書';
     $('[data-pv=name]').classList.toggle('ph', !f.name.value.trim());

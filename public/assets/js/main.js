@@ -79,11 +79,39 @@
   } else draw.forEach(paint);
 
   // 一字ずつ書く（ほかのページの処理からも使う）
+  // 9文字以上は、右から左へ列を分ける。1〜3文字も、枠の中央に置く
   window.sayakaInk = function (el, word) {
     el.textContent = '';
-    Array.from(word).forEach(function (ch, i) {
-      var s = document.createElement('span'); s.textContent = ch; s.style.setProperty('--i', i); el.appendChild(s);
-    });
+    el.classList.remove('ink-cols');
+    el.style.fontSize = '';
+    var chars = Array.from(word), n = chars.length, i = 0;
+    var cols = n > 16 ? 3 : n > 8 ? 2 : 1;
+    function add(parent, ch) {
+      var s = document.createElement('span'); s.textContent = ch; s.style.setProperty('--i', i++); parent.appendChild(s);
+    }
+    if (cols === 1) chars.forEach(function (ch) { add(el, ch); });
+    else {
+      el.classList.add('ink-cols');
+      var per = Math.ceil(n / cols);
+      for (var c = 0; c < cols; c++) {
+        var col = document.createElement('span'); col.className = 'ink-col';
+        chars.slice(c * per, (c + 1) * per).forEach(function (ch) { add(col, ch); });
+        el.appendChild(col);
+      }
+    }
+  };
+  window.sayakaFitInk = function (el, box) {
+    box = box || el.parentElement;
+    if (!box) return;
+    el.style.fontSize = '';
+    var maxH = box.clientHeight * 0.78, maxW = box.clientWidth * 0.74;
+    var fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+    for (var k = 0; k < 14; k++) {
+      var r = el.getBoundingClientRect();
+      if (r.height <= maxH && r.width <= maxW) break;
+      fs *= 0.9;
+      el.style.fontSize = fs + 'px';
+    }
   };
 
   // お知らせ

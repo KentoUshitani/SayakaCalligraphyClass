@@ -44,7 +44,9 @@
   .word[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--shu), var(--shadow); }
   .pick { display: grid; grid-template-columns: 270px 1fr; gap: 48px; align-items: center; max-width: 860px; margin: 32px auto 0; padding: 36px; background: var(--washi-2); border-radius: 18px; scroll-margin-top: 84px; }
   .pick .hanshi { aspect-ratio: 243 / 334; }
-  .pick .ink { font-size: calc(var(--fs, 6) * 1rem); padding-top: 24px; }
+  .pick .ink { font-size: calc(var(--fs, 6) * 1rem); }
+  .pick .hanshi { place-items: center; }
+  .pick .in input { text-align: center; }
   .rakkan { position: absolute; left: 7%; bottom: 5%; width: 11.5%; display: grid; gap: 5px; } .rakkan img { width: 100%; height: auto; display: block; }
   .pick .own, .pick legend { display: block; padding: 0; font-weight: 700; font-size: 18px; margin-bottom: 8px; }
   .pick .how { font-size: 17px; line-height: 1.7; letter-spacing: 0; margin: 0 0 10px; }
@@ -165,7 +167,7 @@
         <div>
           <label class="own" for="own-word">ほかの言葉やお名前にする</label>
           <p class="how" id="own-how">言葉を入れて<b>「書く」</b>を押すと、半紙の見本がその言葉に変わります。</p>
-          <div class="in"><input id="own-word" aria-describedby="own-how" type="text" maxlength="8" placeholder="例：笑門来福" autocomplete="off" enterkeyhint="done"><button class="btn btn-shu" type="button" data-write>書く</button></div>
+          <div class="in"><input id="own-word" aria-describedby="own-how" type="text" maxlength="30" placeholder="例：努力に勝る天才なし" autocomplete="off" enterkeyhint="done"><button class="btn btn-shu" type="button" data-write>書く</button></div>
           <fieldset><legend>大きさを選ぶ</legend>
             <label><input id="sz-s" type="radio" name="sz" value="手のひらの書（2,200円〜）"><span>手のひら<b>2,200円〜</b></span></label>
             <label><input id="sz-m" type="radio" name="sz" value="額装（9,800円〜）" checked><span>額装<b>9,800円〜</b></span></label>
@@ -404,7 +406,7 @@
     <div class="cols">
       <div>
         <a class="brand" href="index.html"><span class="seal">清楓</span><span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"></span></a>
-        <p style="margin-top:18px">講師　<img class="fude fude-name" src="assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">（うしたに ひでこ）<br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
+        <p style="margin-top:18px"><span class="foot-name">講師　<img class="fude fude-name" src="assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">（うしたに ひでこ）</span><br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
       </div>
       <div>
         <h4>メニュー</h4>
@@ -473,9 +475,10 @@
   }
   function set(w) {
     word = w; var n = Array.from(w).length;
-    ink.style.setProperty('--fs', n < 3 ? 7 : n === 3 ? 5.6 : n === 4 ? 4.3 : n === 5 ? 3.5 : n === 6 ? 2.9 : 2.2);
+    ink.style.setProperty('--fs', n < 3 ? 7 : n === 3 ? 5.6 : n === 4 ? 4.3 : n === 5 ? 3.5 : n === 6 ? 2.9 : n <= 8 ? 2.2 : n <= 16 ? 1.7 : 1.25);
     ink.setAttribute('aria-label', '「' + w + '」の見本');
     window.sayakaInk(ink, w);
+    window.sayakaFitInk(ink, box.querySelector('.hanshi'));
     words.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.word === w)); });
     text();
   }
@@ -486,7 +489,7 @@
       if (window.sayakaTrack) window.sayakaTrack('word_pick', { word: b.dataset.word });
     });
   });
-  function go() { var v = own.value.replace(/\s/g, ''); if (v) set(v); else own.focus(); }
+  function go() { var v = own.value.replace(/\s/g, '').slice(0, 30); own.value = v; if (v) set(v); else own.focus(); }
   box.querySelector('[data-write]').addEventListener('click', go);
   own.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); own.blur(); go(); } });
   box.addEventListener('change', function (e) { if (e.target.name === 'sz') text(); });

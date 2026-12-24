@@ -129,8 +129,8 @@
   /* 名前を書いてみる */
   .try { display: grid; grid-template-columns: 250px 1fr; gap: 40px; align-items: center; max-width: 660px; margin: 44px auto 40px; text-align: left; }
   .try .hanshi { aspect-ratio: 243 / 334; }
-  .try .ink { font-size: calc(var(--fs, 4.6) * 1rem); padding-top: 14px; }
-  .try .ink { transform: translateX(-14px); }
+  .try .ink { font-size: calc(var(--fs, 4.6) * 1rem); }
+  .try .hanshi { place-items: center; }
   .try .maru { position: absolute; right: 7px; bottom: 7px; width: 25%; }
   .try label { display: block; font-family: var(--serif); font-weight: 700; font-size: 23px; line-height: 1.6; margin-bottom: 12px; }
   .yearn .try .how { font-family: var(--sans); font-size: 18px; line-height: 1.75; letter-spacing: 0; margin: 0 0 14px; }
@@ -404,7 +404,7 @@
     <div class="cols">
       <div>
         <a class="brand" href="index.html"><span class="seal">清楓</span><span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"></span></a>
-        <p style="margin-top:18px">講師　<img class="fude fude-name" src="assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">（うしたに ひでこ）<br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
+        <p style="margin-top:18px"><span class="foot-name">講師　<img class="fude fude-name" src="assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">（うしたに ひでこ）</span><br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
       </div>
       <div>
         <h4>メニュー</h4>
@@ -444,6 +444,7 @@
     ink.style.setProperty('--fs', n < 3 ? 5 : n === 3 ? 4 : n === 4 ? 3.7 : n === 5 ? 2.7 : 2.3);
     ink.setAttribute('aria-label', '半紙に書いた「' + name + '」');
     window.sayakaInk(ink, name);
+    window.sayakaFitInk(ink, box.querySelector('.hanshi'));
     maru.classList.remove('go'); clearTimeout(t);
     t = setTimeout(function () { maru.classList.add('go'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : n * 320 + 400);
     if (own) talk();

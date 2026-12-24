@@ -47,6 +47,7 @@
   .words p { margin: 0 0 36px; color: var(--sumi-soft); }
   .words p:last-child { margin-bottom: 0; }
   @media (max-width: 760px) { .words { grid-template-columns: 1fr; gap: 56px; margin-top: 32px; } }
+  @media (max-width: 380px) { .words blockquote { font-size: 20px; letter-spacing: 0; } }
   .oya { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 72px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--kinari); }
   .oya h3 { font-size: 20px; margin: 0 0 14px; }
   .oya p { margin: 0; color: var(--sumi-soft); }
@@ -116,7 +117,7 @@
           <h3>子どもたちに</h3>
           <blockquote>昨日の自分、<br>さっきの自分と比べたらええ。</blockquote>
           <p>友だちの級や段が気になっている子に。</p>
-          <blockquote>自信は、<br>人からもらうもんじゃなくて、<br>自分でつけるもん。</blockquote>
+          <blockquote data-lines><span class="nb">自信は、</span><br><span class="nb">人からもらうもんじゃなくて、</span><br><span class="nb">自分でつけるもん。</span></blockquote>
           <p>がんばったことは、自分がいちばん知っているから。</p>
           <blockquote>同じ字は、絶対書けん。<br>その時しか書けんで。</blockquote>
           <p>今日の字は、今日だけのもの。字も一期一会です。</p>
@@ -153,7 +154,7 @@
           <div><dt>講師のほうから、席へ行きます</dt><dd>作品を持って並んで待つことはありません。講師が席を回って、姿勢や筆の持ち方、困っていないかを見ながら声をかけます。</dd></div>
           <div><dt>良いところを、理由まで伝えます</dt><dd>「きれいですね」だけで終わらずに、「ここがこうだから、いいですね」と伝えます。直すともっと良くなるところは、そのあとで。</dd></div>
           <div><dt>子どもも大人も、同じように</dt><dd>レッスンは、おたがいに「よろしくお願いします」とあいさつをして始めます。教える側が上、とは考えていません。</dd></div>
-          <div><dt>終わったあとに、振り返ります</dt><dd>思うように書けなかった生徒さんのことを思い、「次はどう声をかけよう」と考えます。講師はこれを「自分とのミーティング」と呼んでいます。</dd></div>
+          <div><dt>終わったあとに、振り返ります</dt><dd>思うように書けなかった生徒さんのことを思い、「次はどう声をかけよう」と考えます。講師は、レッスンのあとに自分で振り返る時間をとっています。</dd></div>
         </dl>
       </div>
       <figure class="plain reveal"><img src="assets/img/redpen.webp" alt="生徒さんの席で、赤ペンを持って字を直す講師の手元" loading="lazy"><figcaption class="note">席を回りながら、その場で直していきます</figcaption></figure>
@@ -185,11 +186,11 @@
           </div>
         </div>
         <div class="chapter reveal">
-          <div class="when">先生に<span>5年の悩み</span></div>
+          <div class="when">始めた頃<span>教室の悩み</span></div>
           <div>
             <h3>子どもを寝かしつけてから、机に向かった夜</h3>
             <p>教室を始めた頃は、早く上達させなければと焦っていました。自信を失いかけたことも、何度もあります。</p>
-            <p>近くに同じ仕事の仲間はおらず、インターネットもない時代でしたので、人の心についての本をたくさん読み、自分で考え、試すことを繰り返しました。</p>
+            <p data-lines>同じ仕事の仲間はいませんでした。<br class="sp-only">インターネットもない時代です。<br class="sp-only">人の心についての本をたくさん読み、<br class="sp-only">自分で考え、試すことを繰り返しました。</p>
             <p>子どもを寝かしつけてから、最高段位の試験に向けて毎晩勉強していました。寝不足で、頭がぼーっとする日も多々ありました。</p>
             <figure style="margin:20px 0 0;max-width:520px"><img src="assets/img/hachidan.webp" srcset="assets/img/hachidan-640.webp 640w, assets/img/hachidan.webp 1200w" sizes="(max-width: 760px) 92vw, 46vw" alt="「八段位を允許する」と書かれた允許状。平成八年九月十二日" style="width:100%;border-radius:12px" loading="lazy"><figcaption class="note" style="margin-top:8px">平成8年（1996年）9月、八段位の允許状</figcaption></figure>
           </div>
@@ -205,8 +206,8 @@
         <div class="chapter reveal">
           <div class="when">姫路にて<span>2023年</span></div>
           <div>
-            <h3>お城EXPO in 姫路で、書道の実演</h3>
-            <p>姫路城の世界遺産登録30周年を記念して、アクリエひめじで開かれた「特別版 お城EXPO in 姫路」。ステージで書を実演し、「姫路城」の文字を一枚ずつ手で書いた記念の御城印も手がけました。</p>
+            <h3 data-lines><span class="nb">お城EXPO in 姫路</span>で、<br class="sp-only">書道の実演</h3>
+            <p data-lines>姫路城の世界遺産登録30周年を記念して、<br class="sp-only">アクリエひめじで開かれた<br class="sp-only"><span class="nb">「特別版 お城EXPO in 姫路」</span>。<br class="sp-only">ステージで書を実演し、<br class="sp-only">「姫路城」の文字を一枚ずつ手で書いた<br class="sp-only">記念の御城印も手がけました。</p>
             <img src="assets/img/himeji-busho.webp" srcset="assets/img/himeji-busho-640.webp 640w, assets/img/himeji-busho.webp 964w" sizes="(max-width: 760px) 92vw, 46vw" alt="「池田輝政」「織田信長」「黒田官兵衛」と書いた大きな書の横で笑う講師" style="max-width:min(420px,100%);border-radius:12px;margin-top:20px" loading="lazy">
             <figure style="margin:20px 0 0;max-width:420px"><img src="assets/img/himeji-writing.webp" alt="硯を前に、「姫路城」の文字を一枚ずつ書く手元" style="width:100%;border-radius:12px" loading="lazy"><figcaption class="note" style="margin-top:8px">御城印は、一枚ずつ手書き</figcaption></figure>
           </div>
@@ -216,7 +217,7 @@
           <div>
             <h3>出会いが、次の出会いを呼んだ</h3>
             <p>少子化で、教室を続けていけるのか危惧した時期もありました。思いきって地元の外へ出て、一つ教室を開くと、次の場所を紹介してくださる方が次々と現れました。</p>
-            <p>家事や育児、生徒さんや会場のご紹介まで、家族や周りの皆さまに支えていただき、ここまで続けることができました。人の役に立つこの仕事を、できる限り続けていきたいと思っています。</p>
+            <p data-lines>家事や育児、会場のご紹介まで、<br class="sp-only">家族や周りの皆さまに支えていただき、<br class="sp-only">ここまで続けることができました。<br class="sp-only">これからも、この仕事を続けていきます。</p>
             <figure style="margin:20px 0 0;max-width:520px"><img src="assets/img/haga-group.webp" srcset="assets/img/haga-group-640.webp 640w, assets/img/haga-group.webp 1200w" sizes="(max-width: 760px) 92vw, 46vw" alt="大きな紙に書いた合同作品と、背中に「清楓習字教室」の文字をつけた生徒たち" style="width:100%;border-radius:12px" loading="lazy"><figcaption class="note" style="margin-top:8px">生徒さんたちと書いた、大きな合同作品</figcaption></figure>
           </div>
         </div>
@@ -306,7 +307,7 @@
     <div class="cols">
       <div>
         <a class="brand" href="index.html"><span class="seal">清楓</span><span class="brand-name"><img class="fude" src="assets/img/fude-kyoshitsu-2.webp" width="610" height="108" alt="清楓習字教室"></span></a>
-        <p style="margin-top:18px">講師　<img class="fude fude-name" src="assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">（うしたに ひでこ）<br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
+        <p style="margin-top:18px"><span class="foot-name">講師　<img class="fude fude-name" src="assets/img/fude-namae-2.webp" width="108" height="26" alt="牛谷 日出心">（うしたに ひでこ）</span><br>日本習字教育財団 八段位・教授免許<br>兵庫県姫路市・宍粟市ほか県内11教室／オンライン</p>
       </div>
       <div>
         <h4>メニュー</h4>
