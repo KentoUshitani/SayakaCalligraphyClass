@@ -58,10 +58,10 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.5; 
   border-bottom: 1px solid rgba(42, 42, 42, .06);
 }
 .site-header .inner {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 68px; gap: 24px;
+  display: flex; align-items: center; justify-content: flex-start;
+  height: 68px; gap: 8px;
 }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
 /* 書家「桂秀」の印。文字は画像で見せ、元の文字は隠す */
 .seal {
   flex: none; width: 46px; height: 46px; border-radius: 5px; overflow: hidden;
@@ -95,8 +95,15 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.5; 
 .nav-open .menu-btn span { opacity: 0; }
 .nav-open .menu-btn::after { top: 21px; transform: rotate(-45deg); }
 
+@media (min-width: 1061px) {
+  .site-header .inner { gap: 20px; }
+  .brand { margin-right: 0; }
+  .gnav { margin-left: auto; }
+  .lang-pick { margin-left: 4px; }
+}
 @media (max-width: 1060px) {
-  .menu-btn { display: block; }
+  .menu-btn { display: block; order: 3; }
+  .lang-pick { order: 2; }
   .gnav {
     position: fixed; inset: 68px 0 auto 0; flex-direction: column; align-items: stretch; gap: 0;
     background: var(--washi); padding: 8px 20px 24px; border-bottom: 1px solid var(--kinari);
@@ -625,18 +632,30 @@ main { word-break: auto-phrase; }
 @media (max-width: 380px) { .eyebrow { font-size: 15px; letter-spacing: .02em; } }
 @media (max-width: 640px) { .btn-lg { letter-spacing: .02em; padding-left: 18px; padding-right: 18px; } }
 @media (min-width: 1061px) and (max-width: 1240px) { .gnav { gap: 14px; } .gnav a { font-size: 16px; letter-spacing: 0; } }
+@media (min-width: 1241px) { .site-header:has(.lang-pick) .gnav { gap: 22px; } }
 @media (max-width: 380px) { .btn { letter-spacing: 0; font-size: 16px; padding-left: 12px; padding-right: 12px; } }
 .tag { white-space: nowrap; }
 @media (min-width: 900px) { .hero .btn { white-space: nowrap; letter-spacing: .02em; padding-left: 18px; padding-right: 18px; } }
 .ph-gap { display: block; height: .75em; }
 
-/* 言語の切り替え（トップの上と、全ページのフッター） */
-.lang-bar { background: var(--washi-2); font-size: 15px; letter-spacing: 0; }
-.lang-bar .wrap { display: flex; justify-content: flex-end; gap: 4px; }
-.lang-bar a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; text-decoration: none; }
-.lang-bar a:hover { color: var(--shu); }
-.lang-bar a[aria-current] { color: var(--shu); font-weight: 700; }
+/* 言語の切り替え（トップの地球儀と、全ページのフッター） */
+.lang-pick { position: relative; flex: none; }
+.lang-btn {
+  width: 44px; height: 44px; border: 0; padding: 0; background: none; color: var(--sumi);
+  cursor: pointer; display: grid; place-items: center;
+}
+.lang-btn[aria-expanded="true"] { color: var(--shu); }
+.lang-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 70;
+  min-width: 156px; margin: 0; padding: 8px; list-style: none;
+  background: #fff; border-radius: 12px; box-shadow: var(--shadow);
+}
+.lang-menu a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 14px;
+  text-decoration: none; letter-spacing: 0; white-space: nowrap;
+}
+.lang-menu a:hover { color: var(--shu); }
+.lang-menu a[aria-current] { color: var(--shu); font-weight: 700; }
 .footer-lang { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 40px; }
 .footer-lang a { display: inline-flex; align-items: center; min-height: 44px; }
 .footer-lang + .copy { margin-top: 16px; }
-@media (max-width: 640px) { .lang-bar .wrap { justify-content: space-between; } .lang-bar a { padding: 0 4px; } }

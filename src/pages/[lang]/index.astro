@@ -23,6 +23,7 @@ const nav = [
   ['#works', t.nav.works],
   ['#about', t.nav.about],
 ];
+const langLabel = { en: 'Choose language', zh: '选择语言', ko: '언어 선택' }[lang];
 ---
 
 <!DOCTYPE html>
@@ -53,6 +54,8 @@ const nav = [
       :lang(en) .brand-name, :lang(ko) .brand-name { letter-spacing: .02em; }
       @media (min-width: 1241px) { .gnav { gap: 24px; } }
       @media (min-width: 1061px) and (max-width: 1240px) { :lang(en) .gnav a { font-size: 15px; } :lang(en) .gnav a.btn { padding: 10px 14px; } }
+      @media (min-width: 1241px) { :lang(en) .gnav { gap: 12px; } :lang(en) .gnav a { font-size: 16px; } :lang(en) .gnav a.btn { padding: 10px 16px; } }
+      @media (max-width: 420px) { :lang(en) .brand-name { font-size: 14px; letter-spacing: 0; } :lang(en) .brand { gap: 8px; } }
       .gnav a, .btn { letter-spacing: 0; }
       .skip { position: absolute; left: -9999px; }
       .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; padding: 10px 16px; }
@@ -122,11 +125,6 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
-    <nav class="lang-bar" aria-label="Language">
-      <div class="wrap">
-        {languages.map((l) => <a href={l.path} hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a>)}
-      </div>
-    </nav>
     <header class="site-header">
       <div class="wrap inner">
         <a class="brand" href={`/${lang}/`}>
@@ -138,6 +136,18 @@ const nav = [
           {nav.map(([href, label]) => <a href={href}>{label}</a>)}
           <a class="btn btn-line btn-sm" href={LINE} target="_blank" rel="noopener">{t.line}</a>
         </nav>
+        <div class="lang-pick">
+          <button type="button" class="lang-btn" aria-label={langLabel} aria-expanded="false" aria-controls="lang-menu">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+              <path d="M3.4 9h17.2M3.4 15h17.2"></path>
+            </svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" hidden>
+            {languages.map((l) => <li><a href={l.path} hreflang={l.hreflang} lang={l.hreflang} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a></li>)}
+          </ul>
+        </div>
       </div>
     </header>
 

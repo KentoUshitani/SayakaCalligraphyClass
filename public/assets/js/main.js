@@ -2,13 +2,39 @@
 (function () {
   // スマホのメニュー開閉
   var btn = document.querySelector('.menu-btn');
+  var langPick = document.querySelector('.lang-pick');
+  var langBtn = langPick && langPick.querySelector('.lang-btn');
+  var langMenu = langPick && langPick.querySelector('.lang-menu');
+  function setLang(open) {
+    if (!langBtn) return;
+    langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    langMenu.hidden = !open;
+  }
+  function setNav(open) {
+    document.body.classList.toggle('nav-open', open);
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
   if (btn) {
     btn.addEventListener('click', function () {
-      var open = document.body.classList.toggle('nav-open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var open = !document.body.classList.contains('nav-open');
+      setNav(open);
+      if (open) setLang(false);
     });
     document.querySelectorAll('.gnav a').forEach(function (a) {
-      a.addEventListener('click', function () { document.body.classList.remove('nav-open'); btn.setAttribute('aria-expanded', 'false'); });
+      a.addEventListener('click', function () { setNav(false); });
+    });
+  }
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      var open = langBtn.getAttribute('aria-expanded') !== 'true';
+      setLang(open);
+      if (open) setNav(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!langPick.contains(e.target)) setLang(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setLang(false);
     });
   }
 
