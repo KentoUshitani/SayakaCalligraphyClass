@@ -178,11 +178,18 @@
   .online-note { text-align: center; font-size: 17px; line-height: 1.9; margin: 24px 0 0; }
   .online-trial { max-width: 920px; margin: 28px auto 0; padding: 22px 28px; background: var(--sumi); color: #fff; border-radius: 18px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 22px; }
   .online-trial b { font-family: var(--serif); font-size: 22px; letter-spacing: .06em; }
+  .meet-guide { max-width: 920px; margin: 48px auto 0; background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 34px; }
+  .meet-guide h3 { font-size: 23px; margin: 0 0 10px; }
+  .meet-guide .lead-meet { margin: 0 0 18px; font-size: 17px; }
+  .meet-guide ol { margin: 0; padding: 0; list-style: none; counter-reset: meet; }
+  .meet-guide li { position: relative; padding: 14px 0 14px 48px; border-top: 1px solid var(--kinari); font-size: 17px; line-height: 1.8; counter-increment: meet; }
+  .meet-guide li::before { content: counter(meet); position: absolute; left: 0; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--shu); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .meet-guide .note { margin: 16px 0 0; }
   .online-video { max-width: 920px; margin: 64px auto 0; background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 34px; }
   .online-video h3 { font-size: 23px; margin: 0 0 12px; }
   .online-video p { margin: 0; font-size: 17px; }
   .online-video .small { margin-top: 10px; font-size: 16px; color: var(--sumi-soft); }
-  @media (max-width: 760px) { .online-video { padding: 28px 22px; } .online-video h3 { font-size: 19px; letter-spacing: 0; } .online-trial b { font-size: 20px; } }
+  @media (max-width: 760px) { .meet-guide, .online-video { padding: 28px 22px; } .meet-guide h3, .online-video h3 { font-size: 19px; letter-spacing: 0; } .online-trial b { font-size: 20px; } }
   .online-qa { max-width: 920px; margin: 48px auto 0; }
   .online-qa > div { display: grid; grid-template-columns: 17em 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid rgba(45,42,41,.14); }
   .online-qa dt { font-weight: 700; }
@@ -681,21 +688,21 @@
       <div class="center reveal">
         <span class="eyebrow">オンライン</span>
         <h2 class="h-sec">家で習える、<br class="sp-only">オンラインレッスン</h2>
-        <p class="lead">スマホのビデオ通話で、講師と手元を見せ合いながら書きます。<br>遠くても、となりで見ているように。<br>始まりは、画面ごしの「ここが良いね」。</p>
+        <p class="lead">マンツーマンはLINEのビデオ通話、グループはGoogle Meetで行います。<br>講師と手元を見せ合いながら書くので、遠くても大丈夫です。<br>始まりは、画面ごしの「ここが良いね」。</p>
       </div>
       <div class="courses">
         <div class="course reveal">
           <h3>マンツーマンコース</h3>
           <p class="catch">1時間、あなたの字だけを。</p>
           <p class="yen">5,500<small>円／1回 1時間</small></p>
-          <p class="sub"><b>月4回なら 20,000円</b></p>
+          <p class="sub"><b>月4回なら 20,000円</b><br>つなぎ方は、いつものLINEのビデオ通話です。</p>
           <ul><li>名前やのし袋など、直したい字が決まっている</li><li>人に見られると緊張してしまう</li><li>段位や資格を目指して、しっかり習いたい</li></ul>
         </div>
         <div class="course reveal">
           <h3>グループコース</h3>
           <p class="catch">仲間がいるから、続く。</p>
           <p class="yen">5,500<small>円／月4回 1回60分</small></p>
-          <p class="sub"><b>5人までの少人数です</b><br>みんなで同じ時間につないで書きます。<br>書けた方から声をかけていただき、順番に添削します。<br>曜日と時間は、LINEでご案内します</p>
+          <p class="sub"><b>5人までの少人数です</b><br>つなぎ方はGoogle Meetです。<br>みんなで同じ時間につないで書きます。<br>書けた方から声をかけていただき、順番に添削します。<br>曜日と時間は、LINEでご案内します</p>
           <ul><li>ひとりだと、つい後回しにしてしまう</li><li>同じ趣味の人と、一緒に楽しみたい</li><li>まずは気軽に始めてみたい</li></ul>
         </div>
       </div>
@@ -705,13 +712,26 @@
       <div class="steps3" style="margin-top:28px">
         <div class="reveal"><h3>LINEで相談する</h3><p>「オンライン希望」と送ってください。書きたい字と、平日のご都合のよい時間をお聞きします。</p></div>
         <div class="reveal"><h3>三脚にスマホをつける</h3><p>手元を真上から映します。スマホを下に向けて固定できる、撮影用の三脚やスタンドをご用意ください。どれを選ぶか迷ったら、LINEでご相談ください。</p></div>
-        <div class="reveal"><h3>画面ごしに、一緒に書く</h3><p>LINEのビデオ通話でつなぎます。講師の筆の動きを見て、書いて、その場で声をかけてもらう。わからないことも、その場で聞けます。</p></div>
+        <div class="reveal"><h3>画面ごしに、一緒に書く</h3><p>マンツーマンはLINEのビデオ通話、グループはGoogle Meetでつなぎます。講師の筆の動きを見て、書いて、その場で声をかけてもらう。わからないことも、その場で聞けます。</p></div>
+      </div>
+      <div class="meet-guide reveal">
+        <h3>Google Meetの入り方</h3>
+        <p class="lead-meet">グループレッスンはGoogle Meetで行います。初めてでも大丈夫です。レッスンの前に、講師からLINEで参加用のリンクをお送りします。</p>
+        <ol>
+          <li>LINEに届いたリンクを、タップしてください。</li>
+          <li>「Google Meet」アプリを入れるか聞かれたら、入れても、ブラウザのまま開いても大丈夫です。迷ったら、LINEで聞いてください。</li>
+          <li>マイクとカメラの使用を聞かれたら、「許可」を押してください。手元を映すので、カメラはオンにします。</li>
+          <li>画面に自分の顔や手元が出たら、「参加」または「今すぐ参加」を押してください。</li>
+          <li>スマホを三脚やスタンドに付けて、手元が画面に入るようにしてください。講師の手元も、同じように映ります。</li>
+          <li>音が聞こえない、画面が真っ暗、入れないときは、いったん切ってLINEで知らせてください。慌てなくて大丈夫です。一緒にやり直します。</li>
+        </ol>
+        <p class="note">マンツーマンは、いつものLINEのビデオ通話です。グループだけGoogle Meetを使います。どちらもスマホで参加できます。</p>
       </div>
       <dl class="online-qa reveal">
         <div><dt>子どもも受けられますか？</dt><dd>はい、お子さまも受けていただけます。体験レッスンは1,000円です。</dd></div>
         <div><dt>画面で、筆使いは伝わりますか？</dt><dd>講師の手元を、上から映しながらお伝えします。映り方は、<a href="https://www.instagram.com/sayakaclass0506" target="_blank" rel="noopener">教室のInstagram</a>の動画が参考になります。筆圧や姿勢まで細かく直したい毛筆の方で、お近くにお住まいなら、教室でのお稽古をおすすめすることもあります。</dd></div>
-        <div><dt>機械が苦手でも大丈夫ですか？</dt><dd>いつものLINEのビデオ通話なので、パソコンはいりません。</dd></div>
-        <div><dt>画質が気になるときは？</dt><dd>Zoomに切り替えられます。つなぎ方は、LINEでご案内します。</dd></div>
+        <div><dt>機械が苦手でも大丈夫ですか？</dt><dd>マンツーマンは、いつものLINEのビデオ通話です。グループはGoogle Meetですが、届いたリンクをタップすれば入れます。どちらもスマホで参加でき、パソコンはいりません。わからないところは、LINEで一緒に確認します。</dd></div>
+        <div><dt>画質が気になるときは？</dt><dd>つなぎ方は、LINEでご案内します。うまく映らないときも、LINEで知らせてください。</dd></div>
       </dl>
       <p class="center" style="margin-top:36px"><a class="btn btn-line btn-lg" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">オンラインのことを聞いてみる</a></p>
       <div class="online-video reveal">

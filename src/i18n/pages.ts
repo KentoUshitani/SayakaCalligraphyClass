@@ -152,11 +152,11 @@ export const pages: Record<PageLang, PageText> = {
     online: {
       eyebrow: 'Online',
       h: 'Learn at home, <em>online</em>',
-      lead: 'We write together over a LINE video call, showing each other our hands. All you need is a smartphone and a stand that holds it facing down. Zoom is also available.',
+      lead: 'One-to-one lessons use a LINE video call. Small-group lessons use Google Meet. We show each other our hands as we write. A smartphone and a stand are enough. Before a group lesson, we send the Meet link on LINE and walk you through joining.',
       items: [
         { name: 'Trial lesson', price: 'Children ¥1,000<br>Adults ¥1,500' },
-        { name: 'One-to-one', note: '1 hour. ¥20,000 for four lessons a month', price: '¥5,500' },
-        { name: 'Small group', note: 'Up to 5 people, four 60-minute lessons a month', price: '¥5,500' },
+        { name: 'One-to-one', note: 'LINE video call. 1 hour. ¥20,000 for four lessons a month', price: '¥5,500' },
+        { name: 'Small group', note: 'Google Meet. Up to 5 people, four 60-minute lessons a month', price: '¥5,500' },
       ],
       note: 'Online lessons are held on weekdays. The fee includes video corrections: send a photo of your work on LINE and receive a video of the instructor correcting it.',
     },
@@ -328,11 +328,11 @@ export const pages: Record<PageLang, PageText> = {
     online: {
       eyebrow: '线上课程',
       h: '在家也能学的<em>线上课程</em>',
-      lead: '通过LINE视频通话，一边互相展示手部动作一边书写。只需一部手机，以及能让手机朝下固定的支架。也可使用Zoom。',
+      lead: '一对一课程使用LINE视频通话，小组课使用Google Meet。一边互相展示手部动作一边书写。只需一部手机和支架。小组课开始前，我们会通过LINE发送Meet链接，并说明加入方法。',
       items: [
         { name: '体验课', price: '儿童 1,000日元<br>成人 1,500日元' },
-        { name: '一对一', note: '每次1小时。每月4次为20,000日元', price: '5,500日元' },
-        { name: '小组课', note: '最多5人，每月4次，每次60分钟', price: '5,500日元' },
+        { name: '一对一', note: 'LINE视频通话。每次1小时。每月4次为20,000日元', price: '5,500日元' },
+        { name: '小组课', note: 'Google Meet。最多5人，每月4次，每次60分钟', price: '5,500日元' },
       ],
       note: '线上课程在平日开课。费用包含视频批改：把作品拍照通过LINE发送，您会收到讲师边批改边讲解的视频。',
     },
@@ -504,11 +504,11 @@ export const pages: Record<PageLang, PageText> = {
     online: {
       eyebrow: '온라인',
       h: '집에서 배우는 <em>온라인 수업</em>',
-      lead: 'LINE 영상 통화로 서로의 손끝을 보여 주며 함께 씁니다. 스마트폰과, 아래를 향해 고정할 수 있는 거치대만 있으면 됩니다. Zoom도 가능합니다.',
+      lead: '1:1 수업은 LINE 영상 통화, 그룹 수업은 Google Meet으로 진행합니다. 서로의 손끝을 보여 주며 함께 씁니다. 스마트폰과 거치대만 있으면 됩니다. 그룹 수업 전에는 LINE으로 Meet 링크를 보내 드리고, 참여 방법도 안내합니다.',
       items: [
         { name: '체험 수업', price: '어린이 1,000엔<br>성인 1,500엔' },
-        { name: '1:1 수업', note: '1회 1시간. 월 4회는 20,000엔', price: '5,500엔' },
-        { name: '그룹 수업', note: '최대 5명, 월 4회, 1회 60분', price: '5,500엔' },
+        { name: '1:1 수업', note: 'LINE 영상 통화. 1회 1시간. 월 4회는 20,000엔', price: '5,500엔' },
+        { name: '그룹 수업', note: 'Google Meet. 최대 5명, 월 4회, 1회 60분', price: '5,500엔' },
       ],
       note: '온라인 수업은 평일에 진행합니다. 요금에는 영상 첨삭이 포함됩니다. 작품 사진을 LINE으로 보내시면 강사가 첨삭하며 설명하는 영상을 보내 드립니다.',
     },
