@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .pf-hero { padding: 60px 0 100px; }
   .pf-hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; }
   .pf-hero figure img { border-radius: 18px; aspect-ratio: 4/5; object-fit: cover; box-shadow: var(--shadow); }
@@ -25,13 +26,15 @@
   @media (max-width: 860px) { .pf-hero .wrap { grid-template-columns: 1fr; gap: 40px; } }
 
   .story { position: relative; }
-  .story .chapter { display: grid; grid-template-columns: 160px 1fr; gap: 40px; padding: 44px 0; border-top: 1px solid var(--kinari); }
+  .story .chapter { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 44px 0; border-top: 1px solid var(--kinari); }
   .story .chapter:last-child { border-bottom: 1px solid var(--kinari); }
   .story .when { font-family: var(--serif); color: var(--shu); font-size: 17px; letter-spacing: .15em; }
   .story .when span { display: block; font-size: 30px; letter-spacing: .04em; white-space: nowrap; line-height: 1.2; color: var(--sumi); }
-  .story h3 { font-size: 24px; margin-bottom: 12px; }
-  .story p { color: var(--sumi-soft); }
-  @media (max-width: 640px) { .story .chapter { grid-template-columns: 1fr; gap: 10px; } }
+  .story h3 { font-size: 24px; margin-bottom: 12px; min-width: 0; }
+  .story .chapter > * { min-width: 0; }
+  .story p { color: var(--sumi-soft); font-family: var(--sans); font-size: 18px; font-weight: 400; line-height: 1.9; letter-spacing: .04em; }
+  @media (max-width: 640px) { .story p { line-height: 1.85; letter-spacing: .015em; } }
+  @media (max-width: 640px) { .story .chapter { gap: 10px; } }
 
   .name-origin { display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: center; }
   .name-origin .big { display: flex; gap: 18px; }
@@ -171,26 +174,26 @@
       </div>
       <div class="story" style="margin-top:28px">
         <div class="chapter reveal">
-          <div class="when">はじまり<span>小学生</span></div>
+          <div class="when" data-lines>はじまり<span>小学生</span></div>
           <div>
-            <h3>通知表に書かれた「字が雑」</h3>
+            <h3 data-lines>通知表に書かれた「字が雑」</h3>
             <p>「先生、昔から字が<span class="nb">お上手だったんでしょう？</span>」とよく聞かれます。でも実は、通知表で字の汚さを指摘されるような子どもでした。</p>
             <p>小学3年生で習字の授業が始まり、字の上手な同級生が、自信にあふれて見えました。うらやましくて、親に頼み、4年生から教室に通い始めました。初めて入った部屋は墨の匂いがして、気持ちがすっと引き締まったのを覚えています。</p>
           </div>
         </div>
         <div class="chapter reveal">
-          <div class="when">転機<span>褒められて</span></div>
+          <div class="when" data-lines>転機<span>褒められて</span></div>
           <div>
-            <h3>「丁寧で、きれいやな」</h3>
+            <h3 data-lines>「丁寧で、きれいやな」</h3>
             <p>そう言ってもらえたのがうれしくて、漢字ノートも丁寧に書くようになりました。すると、また褒めてもらえます。少しずつ自信がついて、性格まで明るくなりました。</p>
             <p>このときのうれしさが、今の「まず褒める」教え方の原点です。</p>
             <figure style="margin:20px 0 0;max-width:420px"><img src="assets/img/kids-award.webp" alt="賞状と、「かぶと虫」「明るい星」「とおい光」の作品を持つ3人の子ども" style="width:100%;border-radius:12px" loading="lazy"><figcaption class="note" style="margin-top:8px">褒められたうれしさを、今は生徒さんに</figcaption></figure>
           </div>
         </div>
         <div class="chapter reveal">
-          <div class="when">始めた頃<span>教室の悩み</span></div>
+          <div class="when" data-lines>始めた頃<span>教室の悩み</span></div>
           <div>
-            <h3>子どもを寝かしつけてから、机に向かった夜</h3>
+            <h3 data-lines>子どもを寝かしつけてから、<br class="sp-only">机に向かった夜</h3>
             <p>教室を始めた頃は、<span class="nb">早く上達させなければと焦っていました。</span>自信を失いかけたことも、何度もあります。</p>
             <p data-lines>同じ仕事の仲間はいませんでした。<br class="sp-only">インターネットもない時代です。<br class="sp-only">人の心についての本をたくさん読み、<br class="sp-only">自分で考え、試すことを繰り返しました。</p>
             <p>子どもを寝かしつけてから、最高段位の試験に向けて毎晩勉強していました。寝不足で、頭がぼーっとする日も多々ありました。</p>
@@ -198,15 +201,15 @@
           </div>
         </div>
         <div class="chapter reveal">
-          <div class="when">気づき<span>焦らない</span></div>
+          <div class="when" data-lines>気づき<span>焦らない</span></div>
           <div>
-            <h3>心がほぐれると、字が変わる</h3>
+            <h3 data-lines>心がほぐれると、字が変わる</h3>
             <p>学校で嫌なことがあった日は、暗い顔で教室に来る子もいます。まずは何があったのかをゆっくり聞いて、落ち着いたところで「さあ、習字をしようか」と声をかけます。それを続けるうちに、気持ちがほぐれると字まで変わることに気づきました。</p>
             <p>焦りは、相手に伝わります。こちらが落ち着いて長い目で見守るほうが、字は伸びていくように感じます。そう気づいてから、教え方に少しずつ自信がつきました。</p>
           </div>
         </div>
         <div class="chapter reveal">
-          <div class="when">姫路にて<span>2023年</span></div>
+          <div class="when" data-lines>姫路にて<span>2023年</span></div>
           <div>
             <h3 data-lines><span class="nb">お城EXPO in 姫路</span>で、<br class="sp-only">書道の実演</h3>
             <p data-lines>姫路城の世界遺産登録30周年を記念して、<br class="sp-only">アクリエひめじで開かれた<br class="sp-only"><span class="nb">「特別版 お城EXPO in 姫路」</span>。<br class="sp-only">ステージで書を実演し、<br class="sp-only">「姫路城」の文字を一枚ずつ手で書いた<br class="sp-only">記念の御城印も手がけました。</p>
@@ -215,7 +218,7 @@
           </div>
         </div>
         <div class="chapter reveal">
-          <div class="when">いま<span>11教室</span></div>
+          <div class="when" data-lines>いま<span>11教室</span></div>
           <div>
             <h3 data-lines>出会いが、<br class="sp-only">次の出会いを呼んだ</h3>
             <p>少子化で、教室を続けていけるのか危惧した時期もありました。思いきって地元の外へ出て、一つ教室を開くと、次の場所を紹介してくださる方が次々と現れました。</p>
