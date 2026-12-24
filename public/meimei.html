@@ -467,7 +467,11 @@
     return era + (ey === 1 ? '元' : kanji(ey)) + '年' + kanji(mo) + '月' + kanji(d) + '日生';
   }
   function half(s) { return s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[－ー]/g, '-'); }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function measure(el, min, max) {
+    var n = Number(el.value);
+    if (!el.value || !Number.isFinite(n) || n < min || n > max) return '';
+    return String(n);
+  }
 
   var shown = '';
   var mini = $('[data-pv-mini]');
@@ -510,15 +514,23 @@
     $('[data-pv=kana]').textContent = f.kana.value.trim() || 'たなか ひまり';
     var side = [];
     var w = wareki(f.birth.value);
-    side.push(w ? esc(w) : '<span class="ph">令和〇年〇月〇日生</span>');
+    side.push(w || '令和〇年〇月〇日生');
     var body = [];
-    if (f.weight.value) body.push('体重 ' + esc(f.weight.value) + 'g');
-    if (f.height.value) body.push('身長 ' + esc(f.height.value) + 'cm');
+    var weight = measure(f.weight, 300, 7000), height = measure(f.height, 20, 70);
+    if (weight) body.push('体重 ' + weight + 'g');
+    if (height) body.push('身長 ' + height + 'cm');
     if (body.length) side.push(body.join('　'));
     var pa = f.parents.value.trim();
-    if (pa.length > 12) pa.split(/[・、,，\/／\s　]+(?=母)/).forEach(function (x) { side.push(esc(x)); }); // 長いときは、父と母で列を分ける
-    else if (pa) side.push(esc(pa));
-    $('[data-pv=side]').innerHTML = side.map(function (x) { return x.indexOf('<span') === 0 ? x : '<span>' + x + '</span>'; }).join('');
+    if (pa.length > 12) pa.split(/[・、,，\/／\s　]+(?=母)/).forEach(function (x) { side.push(x); }); // 長いときは、父と母で列を分ける
+    else if (pa) side.push(pa);
+    var sideBox = $('[data-pv=side]');
+    sideBox.textContent = '';
+    side.forEach(function (text, i) {
+      var span = document.createElement('span');
+      if (!w && i === 0) span.className = 'ph';
+      span.textContent = text;
+      sideBox.appendChild(span);
+    });
     fit();
 
     var future = f.birth.value && f.birth.validity.rangeOverflow;
@@ -576,8 +588,8 @@
       '生年月日：' + f.birth.value.replace(/-/g, '/') + '（' + wareki(f.birth.value) + '）'
     ];
     if (t('parents')) lines.push('ご両親：' + t('parents'));
-    if (f.weight.value) lines.push('体重：' + f.weight.value + 'g');
-    if (f.height.value) lines.push('身長：' + f.height.value + 'cm');
+    if (measure(f.weight, 300, 7000)) lines.push('体重：' + measure(f.weight, 300, 7000) + 'g');
+    if (measure(f.height, 20, 70)) lines.push('身長：' + measure(f.height, 20, 70) + 'cm');
     if (t('request')) lines.push('ご要望：' + t('request'));
     lines.push('のし・ギフト包装：' + (f.gift.checked ? 'つける（' + GIFT + '円）' : 'つけない'));
     lines.push('合計：' + yen(prices[f.style.value] + (f.gift.checked ? GIFT : 0)) + '円（税込・送料込み）');

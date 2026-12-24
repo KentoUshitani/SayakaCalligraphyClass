@@ -51,7 +51,7 @@
       .then((r) => (r.ok ? r.json() : {}))
       .then((stock) => {
         for (const [id, state] of Object.entries(stock)) {
-          if (state === 'available') continue;
+          if (state === 'available' || !/^[\w-]+$/.test(id)) continue;
           const label = state === 'sold' ? '売約済み' : 'ご購入手続き中';
           $$(`[data-stock="${id}"]`).forEach((el) => { el.textContent = label; el.hidden = false; });
           $$(`[data-add-work="${id}"]`).forEach((btn) => { btn.disabled = true; btn.textContent = label; });
@@ -63,7 +63,19 @@
   /* ---------- カート ---------- */
 
   const loadCart = () => {
-    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; }
+    try {
+      const raw = JSON.parse(localStorage.getItem(CART_KEY));
+      if (!Array.isArray(raw)) return [];
+      return raw.filter((item) => item && (item.kind === 'work' || item.kind === 'meimei')).slice(0, 20).map((item) => ({
+        kind: item.kind,
+        id: typeof item.id === 'string' ? item.id.slice(0, 40) : '',
+        style: typeof item.style === 'string' ? item.style.slice(0, 40) : '',
+        fields: item.fields && typeof item.fields === 'object' ? item.fields : {},
+        gift: item.gift && typeof item.gift === 'object' ? item.gift : {},
+        name: String(item.name || '').slice(0, 80),
+        detail: String(item.detail || '').slice(0, 160),
+      }));
+    } catch { return []; }
   };
   const saveCart = (items) => {
     localStorage.setItem(CART_KEY, JSON.stringify(items));
@@ -74,21 +86,59 @@
   const drawer = document.createElement('dialog');
   drawer.className = 'cart';
   drawer.setAttribute('aria-labelledby', 'cart-title');
-  drawer.innerHTML = `
-    <div class="cart__head">
-      <h2 id="cart-title" class="cart__title">カート</h2>
-      <button class="icon-btn cart__close" type="button" aria-label="カートを閉じる">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6"/></svg>
-      </button>
-    </div>
-    <ul class="cart__list"></ul>
-    <p class="cart__empty">カートは、まだ空いています。<br>心に響く言葉を、ゆっくりお選びください。</p>
-    <div class="cart__foot">
-      <p class="cart__total"><span>合計（税込・送料込）</span><strong><span class="cart__sum"></span><small>円</small></strong></p>
-      <p class="cart__msg" role="status" aria-live="polite"></p>
-      <button class="btn btn--shu cart__checkout" type="button">ご購入手続きへ</button>
-      <p class="cart__note">お支払いは、Stripe の安全な決済画面で承ります。</p>
-    </div>`;
+  const head = document.createElement('div');
+  head.className = 'cart__head';
+  const title = document.createElement('h2');
+  title.id = 'cart-title';
+  title.className = 'cart__title';
+  title.textContent = 'カート';
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'icon-btn cart__close';
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', 'カートを閉じる');
+  const closeIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  closeIcon.setAttribute('viewBox', '0 0 24 24');
+  closeIcon.setAttribute('width', '20');
+  closeIcon.setAttribute('height', '20');
+  closeIcon.setAttribute('aria-hidden', 'true');
+  const closePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  closePath.setAttribute('d', 'M6 6l12 12M18 6 6 18');
+  closePath.setAttribute('stroke', 'currentColor');
+  closePath.setAttribute('stroke-width', '1.6');
+  closeIcon.append(closePath);
+  closeBtn.append(closeIcon);
+  head.append(title, closeBtn);
+  const listEl = document.createElement('ul');
+  listEl.className = 'cart__list';
+  const empty = document.createElement('p');
+  empty.className = 'cart__empty';
+  empty.append('カートは、まだ空いています。', document.createElement('br'), '心に響く言葉を、ゆっくりお選びください。');
+  const foot = document.createElement('div');
+  foot.className = 'cart__foot';
+  const total = document.createElement('p');
+  total.className = 'cart__total';
+  const totalLabel = document.createElement('span');
+  totalLabel.textContent = '合計（税込・送料込）';
+  const totalStrong = document.createElement('strong');
+  const sumEl = document.createElement('span');
+  sumEl.className = 'cart__sum';
+  const yenSmall = document.createElement('small');
+  yenSmall.textContent = '円';
+  totalStrong.append(sumEl, yenSmall);
+  total.append(totalLabel, totalStrong);
+  const msgEl = document.createElement('p');
+  msgEl.className = 'cart__msg';
+  msgEl.setAttribute('role', 'status');
+  msgEl.setAttribute('aria-live', 'polite');
+  const checkout = document.createElement('button');
+  checkout.className = 'btn btn--shu cart__checkout';
+  checkout.type = 'button';
+  checkout.textContent = 'ご購入手続きへ';
+  const note = document.createElement('p');
+  note.className = 'cart__note';
+  note.textContent = 'お支払いは、Stripe の安全な決済画面で承ります。';
+  foot.append(total, msgEl, checkout, note);
+  drawer.append(head, listEl, empty, foot);
   document.body.append(drawer);
 
   const list = $('.cart__list', drawer);
@@ -101,7 +151,7 @@
     $$('.cart-btn').forEach((btn) => btn.setAttribute('aria-label', items.length ? `カート（${items.length}点）` : 'カート'));
 
     drawer.classList.toggle('is-empty', items.length === 0);
-    list.innerHTML = '';
+    list.replaceChildren();
     let sum = 0;
     let unpriced = false;
     items.forEach((item, i) => {
@@ -109,23 +159,32 @@
       if (typeof price === 'number') sum += price; else unpriced = true;
       const li = document.createElement('li');
       li.className = 'cart__item';
-      li.innerHTML = `
-        <div>
-          <p class="cart__name"></p>
-          <p class="cart__detail"></p>
-          <p class="cart__price"><span></span><small>円</small></p>
-        </div>
-        <button class="cart__remove" type="button">削除</button>`;
-      $('.cart__name', li).textContent = item.name;
-      $('.cart__detail', li).textContent = item.detail || '';
-      $('.cart__price span', li).textContent = priceText(price);
-      const remove = $('.cart__remove', li);
+      const box = document.createElement('div');
+      const nameEl = document.createElement('p');
+      nameEl.className = 'cart__name';
+      nameEl.textContent = item.name;
+      const detailEl = document.createElement('p');
+      detailEl.className = 'cart__detail';
+      detailEl.textContent = item.detail || '';
+      const priceEl = document.createElement('p');
+      priceEl.className = 'cart__price';
+      const priceSpan = document.createElement('span');
+      priceSpan.textContent = priceText(price);
+      const priceYen = document.createElement('small');
+      priceYen.textContent = '円';
+      priceEl.append(priceSpan, priceYen);
+      box.append(nameEl, detailEl, priceEl);
+      const remove = document.createElement('button');
+      remove.className = 'cart__remove';
+      remove.type = 'button';
+      remove.textContent = '削除';
       remove.setAttribute('aria-label', `${item.name}をカートから削除`);
       remove.addEventListener('click', () => {
         const next = loadCart();
         next.splice(i, 1);
         saveCart(next);
       });
+      li.append(box, remove);
       list.append(li);
     });
     $('.cart__sum', drawer).textContent = unpriced ? '[価格]' : yen(sum);
@@ -154,7 +213,7 @@
         body: JSON.stringify({ items: items.map(({ kind, id, style, fields, gift }) => ({ kind, id, style, fields, gift })) }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.url) { location.href = data.url; return; }
+      if (res.ok && typeof data.url === 'string' && data.url.startsWith('https://checkout.stripe.com/')) { location.href = data.url; return; }
       msg.textContent = data.error || '通信が混み合っています。少し時間をおいて、もう一度お試しください。';
     } catch {
       msg.textContent = '通信が混み合っています。少し時間をおいて、もう一度お試しください。';
