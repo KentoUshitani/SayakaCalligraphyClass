@@ -18,8 +18,10 @@
   .pf-hero .name .fude { width: min(100%, 380px); height: auto; }
   .pf-hero .kana { font-size: 16px; letter-spacing: .3em; color: var(--usuzumi); margin: 8px 0 24px; }
   .creds { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .creds li { background: #fff; border-radius: 10px; padding: 14px 16px; font-size: 17px; box-shadow: inset 0 0 0 1px var(--kinari); }
+  .creds li { background: #fff; border-radius: 10px; padding: 14px 12px; font-size: 17px; box-shadow: inset 0 0 0 1px var(--kinari); }
   .creds li b { display: block; font-family: var(--serif); font-size: 20px; color: var(--shu); font-weight: 600; }
+  .creds li.one b { display: inline; margin-right: .25em; }
+  .creds .org { display: block; font-size: 15.5px; letter-spacing: 0; white-space: nowrap; }
   @media (max-width: 860px) { .pf-hero .wrap { grid-template-columns: 1fr; gap: 40px; } }
 
   .story { position: relative; }
@@ -99,9 +101,9 @@
         <div class="kana">うしたに ひでこ ／ USHITANI HIDEKO</div>
         <p class="lead">通知表に「字が雑」と書かれた子が、書の先生になりました。兵庫県姫路市・宍粟市を中心に、県内11の教室とオンラインで、幼児から大人まで、のべ1000名以上に書を教えてきました。命名書や看板などの筆文字制作も手がけています。</p>
         <ul class="creds">
-          <li><b>八段位</b>日本習字<wbr>教育財団</li>
-          <li><b>教授免許</b>取得</li>
-          <li><b>指導歴30年</b>以上</li>
+          <li><b>八段位</b><span class="org">日本習字教育財団</span></li>
+          <li class="one"><b>教授免許</b>取得</li>
+          <li class="one"><b>指導歴30年</b>以上</li>
           <li><b>11教室</b>兵庫県内で運営</li>
         </ul>
       </div>
@@ -124,9 +126,9 @@
         </div>
         <div class="reveal">
           <h3>大人の方に</h3>
-          <blockquote>どんな字を<br>書きたいですか？</blockquote>
+          <blockquote data-lines>どんな字を書きたいですか？</blockquote>
           <p>お手本が必要な方には書いて、自由に書きたい方には、書いたあとでひと言添えます。</p>
-          <blockquote>前よりは確実に<br>上達しておられますよ。</blockquote>
+          <blockquote data-lines>前よりは確実に<br>上達しておられますよ。</blockquote>
           <p>級や段がなかなか上がらず、落ち込んでいる方に。</p>
           <blockquote>気楽に来てくださいね。</blockquote>
           <p>字に自信がない方にも、久しぶりに筆を持つ方にも。</p>
@@ -153,7 +155,7 @@
         <dl class="habits">
           <div><dt>講師のほうから、席へ行きます</dt><dd>作品を持って並んで待つことはありません。講師が席を回って、姿勢や筆の持ち方、困っていないかを見ながら声をかけます。</dd></div>
           <div><dt>良いところを、理由まで伝えます</dt><dd>「きれいですね」だけで終わらずに、「ここがこうだから、いいですね」と伝えます。直すともっと良くなるところは、そのあとで。</dd></div>
-          <div><dt>子どもも大人も、同じように</dt><dd>レッスンは、おたがいに「よろしくお願いします」とあいさつをして始めます。教える側が上、とは考えていません。</dd></div>
+          <div><dt>子どもも大人も、同じように</dt><dd>レッスンは、おたがいに「よろしくお願いします」とあいさつをして始めます。<span class="nb">教える側が上、とは考えていません。</span></dd></div>
           <div><dt>終わったあとに、振り返ります</dt><dd>思うように書けなかった生徒さんのことを思い、「次はどう声をかけよう」と考えます。講師は、レッスンのあとに自分で振り返る時間をとっています。</dd></div>
         </dl>
       </div>
@@ -172,7 +174,7 @@
           <div class="when">はじまり<span>小学生</span></div>
           <div>
             <h3>通知表に書かれた「字が雑」</h3>
-            <p>「先生、昔から字がお上手だったんでしょう？」とよく聞かれます。でも実は、通知表で字の汚さを指摘されるような子どもでした。</p>
+            <p>「先生、昔から字が<span class="nb">お上手だったんでしょう？</span>」とよく聞かれます。でも実は、通知表で字の汚さを指摘されるような子どもでした。</p>
             <p>小学3年生で習字の授業が始まり、字の上手な同級生が、自信にあふれて見えました。うらやましくて、親に頼み、4年生から教室に通い始めました。初めて入った部屋は墨の匂いがして、気持ちがすっと引き締まったのを覚えています。</p>
           </div>
         </div>
@@ -189,7 +191,7 @@
           <div class="when">始めた頃<span>教室の悩み</span></div>
           <div>
             <h3>子どもを寝かしつけてから、机に向かった夜</h3>
-            <p>教室を始めた頃は、早く上達させなければと焦っていました。自信を失いかけたことも、何度もあります。</p>
+            <p>教室を始めた頃は、<span class="nb">早く上達させなければと焦っていました。</span>自信を失いかけたことも、何度もあります。</p>
             <p data-lines>同じ仕事の仲間はいませんでした。<br class="sp-only">インターネットもない時代です。<br class="sp-only">人の心についての本をたくさん読み、<br class="sp-only">自分で考え、試すことを繰り返しました。</p>
             <p>子どもを寝かしつけてから、最高段位の試験に向けて毎晩勉強していました。寝不足で、頭がぼーっとする日も多々ありました。</p>
             <figure style="margin:20px 0 0;max-width:520px"><img src="assets/img/hachidan.webp" srcset="assets/img/hachidan-640.webp 640w, assets/img/hachidan.webp 1200w" sizes="(max-width: 760px) 92vw, 46vw" alt="「八段位を允許する」と書かれた允許状。平成八年九月十二日" style="width:100%;border-radius:12px" loading="lazy"><figcaption class="note" style="margin-top:8px">平成8年（1996年）9月、八段位の允許状</figcaption></figure>
@@ -215,7 +217,7 @@
         <div class="chapter reveal">
           <div class="when">いま<span>11教室</span></div>
           <div>
-            <h3>出会いが、次の出会いを呼んだ</h3>
+            <h3 data-lines>出会いが、<br class="sp-only">次の出会いを呼んだ</h3>
             <p>少子化で、教室を続けていけるのか危惧した時期もありました。思いきって地元の外へ出て、一つ教室を開くと、次の場所を紹介してくださる方が次々と現れました。</p>
             <p data-lines>家事や育児、会場のご紹介まで、<br class="sp-only">家族や周りの皆さまに支えていただき、<br class="sp-only">ここまで続けることができました。<br class="sp-only">これからも、この仕事を続けていきます。</p>
             <figure style="margin:20px 0 0;max-width:520px"><img src="assets/img/haga-group.webp" srcset="assets/img/haga-group-640.webp 640w, assets/img/haga-group.webp 1200w" sizes="(max-width: 760px) 92vw, 46vw" alt="大きな紙に書いた合同作品と、背中に「清楓習字教室」の文字をつけた生徒たち" style="width:100%;border-radius:12px" loading="lazy"><figcaption class="note" style="margin-top:8px">生徒さんたちと書いた、大きな合同作品</figcaption></figure>
@@ -234,7 +236,7 @@
       <div class="reveal">
         <span class="eyebrow">教室の名前</span>
         <h2 class="h-sec">「清楓（さやか）」の由来</h2>
-        <p>住んでいる町の木である「楓（かえで）」と、「清らか・清々しい」の「清」。ふたつを合わせて「清楓（さやか）」と名付けました。</p>
+        <p>住んでいる町の木である「楓（かえで）」と、「<span class="nb">清らか・清々しい</span>」の「清」。ふたつを合わせて「清楓（さやか）」と名付けました。</p>
         <p>生まれ育った地域への想いと、清々しい字、清々しい時間を届けたいという願いが込められています。</p>
       </div>
     </div>
@@ -262,7 +264,7 @@
       <figure class="jiten reveal"><img src="assets/img/work-en.webp" srcset="assets/img/work-en-640.webp 640w, assets/img/work-en.webp 1095w" sizes="(max-width: 760px) 92vw, 46vw" alt="金色の額に入れた「感謝」と、ハートの額に入れた「縁」" loading="lazy"><figcaption>「感謝」と「縁」</figcaption></figure>
       <div class="sign reveal">
         <div class="seals"><img src="assets/img/seal-eisuian-2.webp" width="210" height="210" alt="「永翠庵」の印" decoding="async"><img src="assets/img/seal-keishu-2.webp" width="210" height="210" alt="「桂秀」の印" decoding="async"></div>
-        <p><b><img class="fude" src="assets/img/fude-eisuian.webp" width="586" height="132" alt="永翠庵 桂秀"><small>えいすいあん けいしゅう</small></b>書家として作品を書くときの、もうひとつの名前です。<br>左の印は、作品に押す落款（らっかん）です。</p>
+        <p><b><img class="fude" src="assets/img/fude-eisuian.webp" width="586" height="132" alt="永翠庵 桂秀"><small>えいすいあん けいしゅう</small></b>書家として作品を書くときの、もうひとつの名前です。<br>左の印は、作品に押す<span class="nb">落款（らっかん）</span>です。</p>
       </div>
       <dl class="qa reveal">
         <div><dt>家族</dt><dd>成人した息子が3人</dd></div>
@@ -270,8 +272,8 @@
         <div><dt>思い入れのある作品</dt><dd>般若心経、大きく書いた「龍」、色紙の「感謝」</dd></div>
         <div><dt>春に書きたい字</dt><dd>桜、咲く、出会い、新しい</dd></div>
         <div><dt>冬に書きたい字</dt><dd>雪、白、珈琲、鍋</dd></div>
-        <div><dt>海外の人に伝えたい言葉</dt><dd>おもてなし、ありがたい、もったいない</dd></div>
-        <div><dt>教室での楽しみ</dt><dd>生徒さんの「ここに遊びに行った」という話を聞くこと</dd></div>
+        <div><dt>海外の人に伝えたい言葉</dt><dd data-lines>おもてなし、ありがたい、<br class="sp-only">もったいない</dd></div>
+        <div><dt>教室での楽しみ</dt><dd>生徒さんの「ここに<span class="nb">遊びに行った</span>」という話を聞くこと</dd></div>
         <div><dt>いまの気持ちを一字で</dt><dd class="ji">嬉</dd></div>
       </dl>
     </div>
@@ -281,7 +283,7 @@
   <section class="section bg-washi2">
     <div class="wrap-narrow center reveal">
       <p class="quote">どうぞ、気楽に来てくださいね</p>
-      <p style="margin-top:20px">字に自信がなくても、書きたい字が決まっていなくても大丈夫です。<br class="pc-only">お会いできるのを、楽しみにしています。</p>
+      <p style="margin-top:20px">字に自信がなくても、書きたい字が決まっていなくても大丈夫です。<br class="pc-only"><span class="nb">お会いできるのを、楽しみにしています。</span></p>
       <a class="btn btn-line" style="margin-top:24px" href="https://lin.ee/edtrcMJ" target="_blank" rel="noopener">LINEで講師に相談する</a>
     </div>
   </section>
