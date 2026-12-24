@@ -614,9 +614,15 @@ img.fude.fude-name-lg { height: 46px; margin: 0 0 8px; }
 /* 読みやすさ：スマホでは字間を少しつめて、大きな字でも一行に入る字数を保つ */
 @media (max-width: 640px) { body { letter-spacing: .015em; line-height: 1.85; } .lead { line-height: 1.95; } }
 /* 言葉の途中で改行しない（区切りは phrase.js が入れる） */
-.ph-wrap { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; text-wrap: pretty; }
-.ph-short { text-wrap: balance; }
+.ph-wrap { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; text-wrap-style: auto; }
+.ph-short { text-wrap-style: auto; }
+/* phrase.js が幅を測るあいだだけ、1行にのばす（wbr は nowrap でも折り返すので消す） */
+.ph-measure, .ph-measure * { white-space: nowrap !important; }
+.ph-measure wbr { display: none; }
 .nb { white-space: nowrap; }
+main { word-break: auto-phrase; }
+@media (max-width: 640px) { .eyebrow { letter-spacing: .06em; } }
+@media (max-width: 380px) { .eyebrow { font-size: 15px; letter-spacing: .02em; } }
 @media (max-width: 640px) { .btn-lg { letter-spacing: .02em; padding-left: 18px; padding-right: 18px; } }
 @media (min-width: 1061px) and (max-width: 1240px) { .gnav { gap: 14px; } .gnav a { font-size: 16px; letter-spacing: 0; } }
 @media (max-width: 380px) { .btn { letter-spacing: 0; font-size: 16px; padding-left: 12px; padding-right: 12px; } }

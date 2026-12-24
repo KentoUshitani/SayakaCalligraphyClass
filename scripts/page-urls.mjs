@@ -1,7 +1,7 @@
 // ビルドの最後に dist/ のHTMLを整える。public/ の元ファイルは変えない。
 //  1. ページのリンクと canonical を、転送なしで開くURLにそろえる（lesson.html → /lesson）
 //  2. タブのアイコン（落款）を全ページに入れる
-//  3. style.css に内容ごとの番号を付け、更新がすぐ届くようにする
+//  3. style.css と phrase.js に内容ごとの番号を付け、更新がすぐ届くようにする
 //  4. sitemap.xml と robots.txt を作る（noindex のページは載せない）
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
@@ -25,8 +25,10 @@ export default function pageUrls(site) {
         const root = fileURLToPath(dir);
         const files = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html')).sort();
         const listed = [];
-        const css = await readFile(`${root}assets/css/style.css`);
-        const version = createHash('sha256').update(css).digest('hex').slice(0, 8);
+        const versions = {};
+        for (const asset of ['assets/css/style.css', 'assets/js/phrase.js']) {
+          versions[asset] = createHash('sha256').update(await readFile(root + asset)).digest('hex').slice(0, 8);
+        }
 
         for (const file of files) {
           const source = await readFile(root + file, 'utf8');
@@ -39,7 +41,7 @@ export default function pageUrls(site) {
             })
             .replace(absolute, (_, pathname) => site + toUrl(pathname))
             .replace(/<link\b[^>]*\brel="(?:shortcut )?(?:icon|apple-touch-icon)"[^>]*>\s*/g, '')
-            .replace(/(assets\/css\/style\.css)(?=")/g, `$1?v=${version}`)
+            .replace(/(assets\/(?:css\/style\.css|js\/phrase\.js))(?=")/g, (asset) => `${asset}?v=${versions[asset]}`)
             .replace('</head>', `${ICONS}\n</head>`);
 
           if (html !== source) await writeFile(root + file, html);
