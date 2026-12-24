@@ -129,7 +129,7 @@
   /* 名前を書いてみる */
   .try { display: grid; grid-template-columns: 250px 1fr; gap: 40px; align-items: center; max-width: 660px; margin: 44px auto 40px; text-align: left; }
   .try .hanshi { aspect-ratio: 243 / 334; }
-  .try .ink { font-size: calc(var(--fs, 4.6) * 1rem); }
+  .try .ink { font-size: calc(var(--fs, 74) * 1px); }
   .try .hanshi { place-items: center; }
   .try .maru { position: absolute; right: 7px; bottom: 7px; width: 25%; }
   .try label { display: block; font-family: var(--serif); font-weight: 700; font-size: 23px; line-height: 1.6; margin-bottom: 12px; }
@@ -140,7 +140,7 @@
   .try .in .btn { flex: none; padding: 12px 20px; }
   .try .note { margin: 12px 0 0; }
   .try .go-line { margin-top: 18px; width: 100%; }
-  @media (max-width: 640px) { .try { grid-template-columns: 1fr; gap: 24px; margin: 32px auto; } .try .hanshi { width: 210px; margin: 0 auto; } .try .ink { font-size: calc(var(--fs, 4.6) * .84rem); } }
+  @media (max-width: 640px) { .try { grid-template-columns: 1fr; gap: 24px; margin: 32px auto; } .try .hanshi { width: 210px; margin: 0 auto; } }
   .yearn .try p { font-size: 16px; line-height: 1.8; letter-spacing: .02em; }
 
   /* ご挨拶 */
@@ -247,11 +247,11 @@
       <p>お子さまなら、「できた！」と<br class="sp-only">見せてくれる一枚かもしれません。</p>
       <p class="yearn-end">体験レッスンでは、ご自分の名前を書きます。<br>講師が書いたお手本を横に置いて、ゆっくり、一枚。<br>持ち物は、いつもの筆箱だけで大丈夫です。</p>
       <div class="try" id="try">
-        <div class="hanshi"><span class="ink" data-ink role="img" aria-label="半紙に書いた「田中陽葵」"></span><svg class="maru" data-maru viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M61 60c-4-5-12-1-10 6s14 9 20 1 3-22-10-24-26 9-24 25 17 27 33 23 27-19 23-36c0-3 10-8 4-15s-14-1-16-1 1-13-9-14-11 9-13 9-8-10-17-5-4 14-6 16-13 0-15 9 6 12 6 15-9 8-5 16 13 5 15 7 0 12 8 14 12-5 14-5 7 9 16 6 7-11 9-12 11 3 15-4-1-13 0-15 9-4 8-13-8-9-9-11"/></svg></div>
+        <div class="hanshi"><span class="ink" data-ink role="img" aria-label="半紙に書いた「田中ひまり」"></span><svg class="maru" data-maru viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M61 60c-4-5-12-1-10 6s14 9 20 1 3-22-10-24-26 9-24 25 17 27 33 23 27-19 23-36c0-3 10-8 4-15s-14-1-16-1 1-13-9-14-11 9-13 9-8-10-17-5-4 14-6 16-13 0-15 9 6 12 6 15-9 8-5 16 13 5 15 7 0 12 8 14 12-5 14-5 7 9 16 6 7-11 9-12 11 3 15-4-1-13 0-15 9-4 8-13-8-9-9-11"/></svg></div>
         <div>
           <label for="try-name">あなたの名前を、<br>半紙に置いてみませんか。</label>
           <p class="how" id="try-how">名前を入れて<b>「書く」</b>を押すと、半紙にあなたの名前が一文字ずつ書かれます。</p>
-          <div class="in"><input id="try-name" aria-describedby="try-how" type="text" maxlength="6" placeholder="例：田中陽葵" autocomplete="off" enterkeyhint="done" inputmode="text" lang="ja" spellcheck="false"><button class="btn btn-shu" type="button" data-write>書く</button></div>
+          <div class="in"><input id="try-name" aria-describedby="try-how" type="text" maxlength="6" placeholder="例：田中ひまり" autocomplete="off" enterkeyhint="done" inputmode="text" lang="ja" spellcheck="false"><button class="btn btn-shu" type="button" data-write>書く</button></div>
           <p class="note" style="font-family:var(--sans)">画面の文字はイメージです。体験レッスンでは、鉛筆やペンで名前を書きます。入力した名前は、どこにも送られません。</p>
           <ol class="line-steps" data-line-note>
             <li><b>すぐ下の緑のボタンを押す</b><span>送る文がコピーされて、LINEが開きます</span></li>
@@ -440,11 +440,13 @@
   var box = document.getElementById('try'), inp = document.getElementById('try-name');
   var ink = box.querySelector('[data-ink]'), maru = box.querySelector('[data-maru]'), line = box.querySelector('[data-line]'), note = box.querySelector('[data-line-note]'), t;
   function write(name, own) {
-    var n = Array.from(name).length;
-    ink.style.setProperty('--fs', n < 3 ? 5 : n === 3 ? 4 : n === 4 ? 3.7 : n === 5 ? 2.7 : 2.3);
+    var n = Array.from(name).length, hanshi = box.querySelector('.hanshi');
+    var fill = n <= 1 ? .34 : n === 2 ? .58 : n === 3 ? .68 : .72;
+    var fs = Math.min(hanshi.clientHeight * fill / (n * 1.12), hanshi.clientWidth * .4);
+    ink.style.setProperty('--fs', fs);
     ink.setAttribute('aria-label', '半紙に書いた「' + name + '」');
     window.sayakaInk(ink, name);
-    window.sayakaFitInk(ink, box.querySelector('.hanshi'));
+    window.sayakaFitInk(ink, hanshi);
     maru.classList.remove('go'); clearTimeout(t);
     t = setTimeout(function () { maru.classList.add('go'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : n * 320 + 400);
     if (own) talk();
@@ -474,15 +476,16 @@
     write(v, true); if (window.sayakaTrack) window.sayakaTrack('name_try');
   }
   box.querySelector('[data-write]').addEventListener('click', go);
+  window.addEventListener('resize', function () { if (ink.textContent) write(ink.textContent.replace(/\s/g, ''), false); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); inp.blur(); go(); } });
   var hot = window.claude && window.claude.hot;
   if (hot && hot.snapshot) hot.snapshot(function () { return { n: inp.value }; });
   if (hot && hot.ready) hot.ready(function (d) { if (d && d.n) { inp.value = d.n; go(); } });
   // 見えたときに、見本を一度書く
   if ('IntersectionObserver' in window) {
-    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); if (!inp.value) write('田中陽葵'); } }, { threshold: .4 });
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); if (!inp.value) write('田中ひまり'); } }, { threshold: .4 });
     o.observe(box.querySelector('.hanshi'));
-  } else write('田中陽葵');
+  } else write('田中ひまり');
 })();
 </script>
 </body>

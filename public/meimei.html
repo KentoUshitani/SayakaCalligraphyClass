@@ -108,11 +108,10 @@
   .paper::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(192,67,61,.35); pointer-events: none; }
   /* 縦書きの列は幅を決めておく（iPhoneで列の幅がずれて、紙からはみ出すのを防ぐ） */
   .paper .t { flex: none; width: 1.3em; line-height: 1.3; white-space: nowrap; font-size: 22px; letter-spacing: .5em; color: var(--sumi); writing-mode: vertical-rl; }
-  .paper .mid { display: flex; flex-direction: row; align-items: center; justify-content: center; flex: 1; min-width: 0; }
+  .paper .mid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; justify-items: center; flex: 1; min-width: 0; }
   .paper .nm { font-size: calc(var(--fs, 60) * 1px); line-height: 1.12; }
   .paper .nm.ink { writing-mode: horizontal-tb; }
-  .paper .mid { align-items: center; justify-content: center; }
-  .paper .kn { flex: none; width: 1.5em; line-height: 1.5; white-space: nowrap; font-size: 13px; letter-spacing: .15em; color: var(--sumi-soft); writing-mode: vertical-rl; order: -1; margin-right: 4px; }
+  .paper .kn { order: -1; justify-self: end; width: 1.5em; line-height: 1.5; white-space: nowrap; font-size: 13px; letter-spacing: .15em; color: var(--sumi-soft); writing-mode: vertical-rl; margin-right: 6px; }
   .paper .side { flex: none; display: flex; flex-direction: row-reverse; align-items: flex-start; font-size: 13px; letter-spacing: .08em; color: var(--sumi-soft); }
   .paper .side > span { flex: none; display: block; width: 1.65em; line-height: 1.65; white-space: nowrap; writing-mode: vertical-rl; }
   .paper .side { align-self: flex-end; margin-bottom: 38px; }
@@ -216,7 +215,7 @@
       <form id="meimei-form" novalidate>
         <fieldset class="step step-style">
           <legend><span class="no">1</span>飾り方を選ぶ</legend>
-          <div class="paper mini" data-style="" aria-hidden="true"><div class="t">命名</div><span class="nm ink ph" data-pv-mini>田中陽葵</span><img class="in" src="assets/img/seal-keishu-2.webp" width="210" height="210" alt="" decoding="async"></div>
+          <div class="paper mini" data-style="" aria-hidden="true"><div class="t">命名</div><span class="nm ink ph" data-pv-mini>田中ひまり</span><img class="in" src="assets/img/seal-keishu-2.webp" width="210" height="210" alt="" decoding="async"></div>
           <div class="style-opts">
             <label class="style-opt">
               <input type="radio" name="style" value="paper" required><span class="mark"></span>
@@ -252,7 +251,7 @@
           <div class="fields">
             <label class="field">
               <span class="lb">書くお名前<span class="req">必須</span></span>
-              <input type="text" name="name" required maxlength="20" placeholder="例：田中陽葵" autocomplete="off">
+              <input type="text" name="name" required maxlength="20" placeholder="例：田中ひまり" autocomplete="off">
             </label>
             <label class="field">
               <span class="lb">ふりがな<span class="req">必須</span></span>
@@ -357,7 +356,7 @@
         <h3>お届けする命名書のイメージ</h3>
         <div class="paper" data-style="" aria-hidden="true">
           <div class="t">命名</div>
-          <div class="mid"><span class="nm ink ph" data-pv="name">田中陽葵</span><span class="kn" data-pv="kana">たなか ひまり</span></div>
+          <div class="mid"><span class="nm ink ph" data-pv="name">田中ひまり</span><span class="kn" data-pv="kana">たなか ひまり</span></div>
           <div class="side" data-pv="side"><span class="ph">令和〇年〇月〇日生</span></div><img class="in" src="assets/img/seal-keishu-2.webp" width="210" height="210" alt="" decoding="async">
         </div>
         <p class="cap"><span data-pv-style>命名書</span>のイメージです。文字はお手本風の書体で表示しています。実際の文字の配置や大きさは、書家がお名前に合わせて整えます。</p>
@@ -495,7 +494,7 @@
     var sd = $('[data-pv=side]'), kn = $('[data-pv=kana]');
     size(sd, [].slice.call(sd.children), H - 38); size(kn, [kn], H); // 38：左下の印の分
   }
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', function () { shown = ''; update(); fit(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   function update() {
     box.hidden = true; // 内容を変えたら、古い文を送らないように隠す
@@ -505,13 +504,20 @@
     $('[data-total-label]').textContent = st ? labels[st] + (f.gift.checked ? '・のし包装' : '') + '・税込・送料込み' : '飾り方を選ぶと、金額が出ます';
 
     // イメージ
-    var nm = f.name.value.trim() || '田中陽葵';
+    var nm = f.name.value.trim() || '田中ひまり';
     if (nm !== shown) { // 名前が変わったときだけ書き直す
-      shown = nm; window.sayakaInk($('[data-pv=name]'), nm);
-      $('[data-pv=name]').style.setProperty('--fs', Math.min(60, 200 / Array.from(nm).length));
-      window.sayakaFitInk($('[data-pv=name]'), $('[data-pv=name]').closest('.paper'));
-      window.sayakaInk(mini, nm); mini.style.setProperty('--fs', Math.min(40, 112 / Array.from(nm).length));
-      window.sayakaFitInk(mini, mini.closest('.paper'));
+      shown = nm;
+      var n = Array.from(nm).length, nameEl = $('[data-pv=name]'), paper = nameEl.closest('.paper'), miniPaper = mini.closest('.paper');
+      var fill = n <= 1 ? .2 : n === 2 ? .36 : n === 3 ? .5 : .62;
+      var fs = Math.min(paper.clientHeight * fill / (n * 1.12), paper.clientWidth * .3);
+      var miniFill = n <= 1 ? .28 : n === 2 ? .5 : n === 3 ? .64 : .74;
+      var miniFs = miniPaper.clientHeight ? Math.min(miniPaper.clientHeight * miniFill / (n * 1.12), miniPaper.clientWidth * .42) : 28;
+      window.sayakaInk(nameEl, nm);
+      nameEl.style.setProperty('--fs', fs); nameEl.style.fontSize = fs + 'px';
+      window.sayakaFitInk(nameEl, paper);
+      window.sayakaInk(mini, nm);
+      mini.style.setProperty('--fs', miniFs); mini.style.fontSize = miniFs + 'px';
+      window.sayakaFitInk(mini, miniPaper);
     }
     document.querySelectorAll('.paper').forEach(function (p) { p.dataset.style = st; }); mini.classList.toggle('ph', !f.name.value.trim()); $('[data-pv-style]').textContent = labels[st] || '命名書';
     $('[data-pv=name]').classList.toggle('ph', !f.name.value.trim());
