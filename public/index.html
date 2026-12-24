@@ -104,7 +104,7 @@
     .hero-side .btns .btn { padding-left: 22px; padding-right: 22px; }
   }
   .hero h1 .l2 { color: var(--shu); }
-  .hero-side p span { display: inline-block; }
+  .hero-side p span { display: inline-block; white-space: nowrap; }
   .scroll-cue { display: none; }
   @media (max-width: 1000px) {
     /* スマホ：上に写真（講師の顔は左、題字は右の窓側）、下に文章とボタン */
@@ -136,7 +136,7 @@
   .yearn .try .how { font-family: var(--sans); font-size: 18px; line-height: 1.75; letter-spacing: 0; margin: 0 0 14px; }
   .try .how b { color: var(--shu); }
   .try .in { display: flex; gap: 8px; }
-  .try input { flex: 1; width: 100%; min-width: 0; min-height: 52px; padding: 10px 14px; font: inherit; font-size: 20px; color: var(--sumi); background: #fff; border: 1px solid var(--usuzumi); border-radius: 10px; }
+  .try input { flex: 1; width: 100%; min-width: 0; min-height: 52px; padding: 10px 14px; font: inherit; font-size: 20px; color: var(--sumi); background: #fff; border: 1px solid var(--usuzumi); border-radius: 10px; text-align: center; }
   .try .in .btn { flex: none; padding: 12px 20px; }
   .try .note { margin: 12px 0 0; }
   .try .go-line { margin-top: 18px; width: 100%; }
@@ -251,8 +251,8 @@
         <div>
           <label for="try-name">あなたの名前を、<br>半紙に置いてみませんか。</label>
           <p class="how" id="try-how">名前を入れて<b>「書く」</b>を押すと、半紙にあなたの名前が一文字ずつ書かれます。</p>
-          <div class="in"><input id="try-name" aria-describedby="try-how" type="text" maxlength="6" placeholder="例：田中陽葵" autocomplete="off" enterkeyhint="done"><button class="btn btn-shu" type="button" data-write>書く</button></div>
-          <p class="note" style="font-family:var(--sans)">お手本風の書体で表示したイメージです。体験では、講師があなたの名前のお手本を手書きします。入力した名前は、どこにも送られません。</p>
+          <div class="in"><input id="try-name" aria-describedby="try-how" type="text" maxlength="6" placeholder="例：田中陽葵" autocomplete="off" enterkeyhint="done" inputmode="text" lang="ja" spellcheck="false"><button class="btn btn-shu" type="button" data-write>書く</button></div>
+          <p class="note" style="font-family:var(--sans)">画面の文字はイメージです。体験レッスンでは、鉛筆やペンで名前を書きます。入力した名前は、どこにも送られません。</p>
           <ol class="line-steps" data-line-note>
             <li><b>すぐ下の緑のボタンを押す</b><span>送る文がコピーされて、LINEが開きます</span></li>
             <li><b>トークに貼り付ける</b><span>文字を打つところを長押しして「ペースト（貼り付け）」</span></li>
@@ -455,9 +455,21 @@
     line.textContent = name ? 'この名前で体験をLINEで相談する' : '体験レッスンをLINEで相談する';
     line.dataset.lineText = 'はじめまして。体験レッスン希望です。\n書いてみたい名前：' + name + '\n希望の教室：\n習う人（子どもは学年も）：\n希望の日時：';
   }
-  inp.addEventListener('input', talk); talk();
+  var NAME = /^[\u3005\u3041-\u3096\u30A1-\u30FA\u30FC\u30FD-\u30FF\u4E00-\u9FFF]+$/;
+  function onlyName(s) {
+    return Array.from(s).filter(function (ch) { return NAME.test(ch); }).join('').slice(0, 6);
+  }
+  function keepName() {
+    var next = onlyName(inp.value);
+    if (inp.value !== next) inp.value = next;
+    talk();
+  }
+  inp.addEventListener('input', function (e) { if (!e.isComposing) keepName(); else talk(); });
+  inp.addEventListener('compositionend', keepName);
+  talk();
   function go() {
-    var v = inp.value.replace(/\s/g, ''); if (!v) { inp.focus(); return; }
+    keepName();
+    var v = inp.value; if (!v) { inp.focus(); return; }
     write(v, true); if (window.sayakaTrack) window.sayakaTrack('name_try');
   }
   box.querySelector('[data-write]').addEventListener('click', go);
