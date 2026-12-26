@@ -1,8 +1,7 @@
 /* Googleアナリティクス（GA4）
-   使い始めるとき：下の ID に「G-」で始まる測定IDを入れる。
-   ID が空のあいだと、公式ドメイン以外（確認用の画面など）では何も送らない。 */
+   公式ドメイン以外（確認用の画面など）では何も送らない。 */
 (function () {
-  var ID = '';
+  var ID = 'G-NM2E0EGWMY';
   var HOSTS = ['sayaka-calligraphy-class.com', 'www.sayaka-calligraphy-class.com'];
   if (!ID || HOSTS.indexOf(location.hostname) < 0) return;
 
